@@ -10,9 +10,12 @@
     settings = {
       language = "japanese";
       axScreenReader = true;
-      permissions.defaultMode = "auto";
-      permissions.blockWritesOutsideWorkingDirectories = true;
-      permissions.blockReadsOutsideWorkingDirectories = true;
+      permissions = {
+        defaultMode = "plan";
+        blockWritesOutsideWorkingDirectories = true;
+        blockReadsOutsideWorkingDirectories = true;
+        deny = import ./permissions-deny.nix;
+      };
       promptSuggestionEnabled = false;
       showTurnDuration = false;
       spinnerTipsEnabled = false;
