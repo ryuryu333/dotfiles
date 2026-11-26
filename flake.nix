@@ -94,6 +94,7 @@
                 p.bats-assert
                 p.bats-support
               ]))
+              jq
             ];
           };
           infra = pkgs.mkShell {
