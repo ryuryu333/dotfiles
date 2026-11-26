@@ -12,7 +12,7 @@
       language = "japanese";
       axScreenReader = true;
       permissions = {
-        defaultMode = "plan";
+        defaultMode = "acceptEdits";
         blockWritesOutsideWorkingDirectories = true;
         blockReadsOutsideWorkingDirectories = true;
         deny = import ./permissions-deny.nix;
