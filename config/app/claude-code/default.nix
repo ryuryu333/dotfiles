@@ -11,6 +11,7 @@
     settings = {
       language = "japanese";
       axScreenReader = true;
+      outputStyle = "discussion";
       permissions = {
         defaultMode = "acceptEdits";
         blockWritesOutsideWorkingDirectories = true;
