@@ -84,7 +84,7 @@
         formatter = pkgs.nixfmt-tree;
 
         devShells = {
-          winget = pkgs.mkShell {
+         config = pkgs.mkShell {
             packages = with pkgs; [
               go-task
               nickel
@@ -109,7 +109,7 @@
               export NICKEL_IMPORT_PATH="$PWD/infra/github"
             '';
           };
-          default = self.devShells.${system}.infra;
+          default = self.devShells.${system}.config;
         };
       }
     );
