@@ -60,7 +60,7 @@
     "accessibility.signals.chatUserActionRequired": {
         "sound": "on"
     },
-    "task.allowAutomaticTasks": "on",
+    "task.allowAutomaticTasks": "off",
     "terminal.integrated.defaultProfile.linux": "zsh",
     "terminal.integrated.initialHint": false,
     "editor.accessibilitySupport": "on",
