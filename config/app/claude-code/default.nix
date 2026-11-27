@@ -16,6 +16,7 @@
         defaultMode = "acceptEdits";
         blockWritesOutsideWorkingDirectories = true;
         blockReadsOutsideWorkingDirectories = true;
+        allow = import ./permissions-allow.nix { inherit lib; };
         deny = import ./permissions-deny.nix;
       };
       promptSuggestionEnabled = false;
