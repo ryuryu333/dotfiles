@@ -27,6 +27,7 @@
         autoAllowBashIfSandboxed = true;
         allowUnsandboxedCommands = false;
         failIfUnavailable = true;
+        network.deniedDomains = [ "*" ];
       };
       hooks = import ./hooks.nix { inherit lib pkgs; };
     };
