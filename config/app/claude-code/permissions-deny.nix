@@ -20,4 +20,5 @@
   "Read(**/.ssh/**)"
 
   "Edit(**/.git/**)"
+  "Read(**/.direnv/**)"
 ]
