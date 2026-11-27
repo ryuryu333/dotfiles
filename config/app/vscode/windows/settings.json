@@ -37,23 +37,6 @@
     "geminicodeassist.updateChannel": "Insiders",
     "github.copilot.nextEditSuggestions.enabled": true,
     "window.newWindowProfile": "既定",
-    "chat.tools.terminal.autoApprove": {
-        "rm": false,
-        "rmdir": false,
-        "del": false,
-        "kill": false,
-        "curl": false,
-        "wget": false,
-        "eval": false,
-        "chmod": false,
-        "chown": false,
-        "/^Remove-Item\\b/i": false,
-        "cd": true,
-        "uv run --frozen pyright": true,
-        "uv run --frozen pytest": true,
-        "uv run python": true
-    },
-    "chat.agent.maxRequests": 100,
     "accessibility.signals.chatResponseReceived": {
         "sound": "on"
     },
