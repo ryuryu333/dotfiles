@@ -4,13 +4,6 @@
   llm-agents,
   ...
 }:
-let
-  denyWebfetchPermissionPrompt = pkgs.writeShellApplication {
-    name = "deny-webfetch-permission-prompt";
-    runtimeInputs = [ pkgs.jq ];
-    text = builtins.readFile ./hooks/deny-webfetch-permission-prompt.sh;
-  };
-in
 {
   programs.claude-code = {
     enable = true;
@@ -35,19 +28,7 @@ in
         allowUnsandboxedCommands = false;
         failIfUnavailable = true;
       };
-      hooks = {
-        PermissionRequest = [
-          {
-            matcher = "WebFetch";
-            hooks = [
-              {
-                type = "command";
-                command = lib.getExe denyWebfetchPermissionPrompt;
-              }
-            ];
-          }
-        ];
-      };
+      hooks = import ./hooks.nix { inherit lib pkgs; };
     };
     skills = ./skills;
     rulesDir = ./rules;
