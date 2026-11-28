@@ -23,8 +23,6 @@
     "editor.unicodeHighlight.includeStrings": false,
     "files.autoGuessEncoding": true,
     "markdown.preview.breaks": true,
-    "geminicodeassist.updateChannel": "Insiders",
-    "github.copilot.nextEditSuggestions.enabled": true,
     "window.newWindowProfile": "既定",
     "accessibility.signals.chatResponseReceived": {
         "sound": "on"
