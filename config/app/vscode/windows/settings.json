@@ -21,9 +21,6 @@
     "git.openRepositoryInParentFolders": "never",
     "remote.autoForwardPortsSource": "hybrid",
     "editor.unicodeHighlight.includeStrings": false,
-    "udon.baseDirectories": [
-        
-    ],
     "files.autoGuessEncoding": true,
     "markdown.preview.breaks": true,
     "geminicodeassist.updateChannel": "Insiders",
