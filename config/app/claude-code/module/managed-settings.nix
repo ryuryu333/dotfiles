@@ -7,8 +7,21 @@ let
       allowedMcpServers = [ ];
       allowManagedMcpServersOnly = true;
       disableRemoteControl = true;
-      sandbox.filesystem.allowManagedReadPathsOnly = true;
-      sandbox.network.allowManagedDomainsOnly = true;
+      sandbox = {
+        enableWeakerNestedSandbox = false;
+        enableWeakerNetworkIsolation = false;
+        allowAppleEvents = false;
+        allowNestedUserNamespaces = false;
+        filesystem = {
+          disabled = false;
+          allowManagedReadPathsOnly = true;
+        };
+        network = {
+          allowManagedDomainsOnly = true;
+          allowAllUnixSockets = false;
+          allowLocalBinding = false;
+        };
+      };
     };
 in
 {
