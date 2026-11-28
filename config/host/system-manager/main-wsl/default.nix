@@ -5,6 +5,6 @@
     ./module/user.nix
     ./module/wslconf.nix
     ./module/home-manager.nix
-    ./module/claude-code.nix
+    ./module/app.nix
   ];
 }
