@@ -10,6 +10,7 @@
     ./module/permissions.nix
     ./module/output-styles.nix
     ./module/skills.nix
+    ./module/rules.nix
   ];
 
   programs.claude-code = {
@@ -25,6 +26,5 @@
       preferredNotifChannel = "terminal_bell";
       hooks = import ./hooks.nix { inherit lib pkgs; };
     };
-    rulesDir = ./rules;
   };
 }
