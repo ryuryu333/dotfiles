@@ -9,6 +9,7 @@
     ./module/sandbox.nix
     ./module/permissions.nix
     ./module/output-styles.nix
+    ./module/skills.nix
   ];
 
   programs.claude-code = {
@@ -24,7 +25,6 @@
       preferredNotifChannel = "terminal_bell";
       hooks = import ./hooks.nix { inherit lib pkgs; };
     };
-    skills = ./skills;
     rulesDir = ./rules;
   };
 }
