@@ -7,6 +7,7 @@
 {
   imports = [
     ./module/sandbox.nix
+    ./module/permissions.nix
   ];
 
   programs.claude-code = {
@@ -16,13 +17,6 @@
       language = "japanese";
       axScreenReader = true;
       outputStyle = "discussion";
-      permissions = {
-        defaultMode = "acceptEdits";
-        blockWritesOutsideWorkingDirectories = true;
-        blockReadsOutsideWorkingDirectories = true;
-        allow = import ./permissions-allow.nix { inherit lib; };
-        deny = import ./permissions-deny.nix;
-      };
       promptSuggestionEnabled = false;
       showTurnDuration = false;
       spinnerTipsEnabled = false;
