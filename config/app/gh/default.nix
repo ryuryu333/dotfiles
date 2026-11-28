@@ -5,7 +5,7 @@
       programs.gh = {
         enable = true;
         extensions = [
-          (pkgs.callPackage ./package.nix { })
+          (pkgs.callPackage ./gh-infra.nix { })
         ];
         settings = {
           editor = "code --wait";
