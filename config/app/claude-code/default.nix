@@ -1,4 +1,6 @@
 let
+  managedSettings = import ./module/managed-settings.nix;
+
   sharedHomeManagerModules = [
     ./module/base.nix
     ./module/sandbox.nix
@@ -21,7 +23,13 @@ in
 
   system-manager = {
     imports = [
-      ./module/managed-settings.nix
+      managedSettings.system-manager
+    ];
+  };
+
+  nix-darwin = {
+    imports = [
+      managedSettings.nix-darwin
     ];
   };
 }

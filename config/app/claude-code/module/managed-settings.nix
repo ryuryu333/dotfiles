@@ -1,10 +1,35 @@
-{ lib, pkgs, ... }:
 let
-  managedSettings = {
-    strictPluginOnlyCustomization = [ "hooks" ];
-    hooks = import ../hooks { inherit lib pkgs; };
-  };
+  managedSettings =
+    { lib, pkgs }:
+    {
+      strictPluginOnlyCustomization = [ "hooks" ];
+      hooks = import ../hooks { inherit lib pkgs; };
+    };
 in
 {
-  environment.etc."claude-code/managed-settings.json".text = builtins.toJSON managedSettings;
+  system-manager =
+    { lib, pkgs, ... }:
+    {
+      environment.etc."claude-code/managed-settings.json".text = builtins.toJSON (
+        managedSettings { inherit lib pkgs; }
+      );
+    };
+
+  nix-darwin =
+    { lib, pkgs, ... }:
+    {
+      environment.etc."claude-code/managed-settings.json".text = builtins.toJSON (
+        managedSettings { inherit lib pkgs; }
+      );
+
+      system.activationScripts.postActivation.text =
+        let
+          linkDirectory = "/Library/Application Support/ClaudeCode";
+          linkPath = "${linkDirectory}/managed-settings.json";
+        in
+        ''
+          mkdir -p ${lib.escapeShellArg linkDirectory}
+          ln -sf /etc/claude-code/managed-settings.json ${lib.escapeShellArg linkPath}
+        '';
+    };
 }
