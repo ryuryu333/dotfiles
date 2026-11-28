@@ -1,10 +1,32 @@
-{
-  imports = [
-    ./claude-code
-    ./direnv
-    ./gh
-    ./git
-    ./nh
-    ./zsh
+let
+  collectTargetTypeModules =
+    lib: targetType:
+    let
+      hasApiFile = directoryName: builtins.pathExists (./. + "/${directoryName}/default.nix");
+    in
+    lib.pipe (builtins.readDir ./.) [
+      (lib.filterAttrs (_: type: type == "directory"))
+      builtins.attrNames
+      (builtins.filter hasApiFile)
+      (map (directoryName: import (./. + "/${directoryName}")))
+      (builtins.filter (attrs: builtins.hasAttr targetType attrs))
+      (map (attrs: attrs.${targetType}))
+    ];
+
+  apiTypes = [
+    "home-manager-common"
+    "home-manager-wsl"
+    "home-manager-mac"
+    "system-manager"
   ];
-}
+in
+builtins.listToAttrs (
+  map (apiName: {
+    name = apiName;
+    value =
+      { lib, ... }:
+      {
+        imports = collectTargetTypeModules lib apiName;
+      };
+  }) apiTypes
+)
