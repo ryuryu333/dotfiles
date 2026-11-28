@@ -17,6 +17,7 @@
       preferredNotifChannel = "terminal_bell";
       disableSkillShellExecution = true;
       feedbackSurveyRate = 0;
+      feedbackDrafts = "off";
     };
   };
 }
