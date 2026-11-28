@@ -4,6 +4,9 @@
   nix-versions,
   ...
 }:
+let
+  appApi = import modulePaths.appConfig;
+in
 {
   home.packages =
     with pkgs;
@@ -18,6 +21,6 @@
     ];
 
   imports = [
-    modulePaths.appConfig
+    appApi.home-manager-common
   ];
 }
