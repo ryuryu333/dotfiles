@@ -1,10 +1,12 @@
 {
-  programs.nh = {
-    enable = true;
-    clean = {
+  home-manager-common = {
+    programs.nh = {
       enable = true;
-      dates = "weekly";
-      extraArgs = "--keep-since 30d --keep-one";
+      clean = {
+        enable = true;
+        dates = "weekly";
+        extraArgs = "--keep-since 30d --keep-one";
+      };
     };
   };
 }
