@@ -1,5 +1,4 @@
 {
-  lib,
   pkgs,
   llm-agents,
   ...
@@ -11,6 +10,7 @@
     ./module/output-styles.nix
     ./module/skills.nix
     ./module/rules.nix
+    ./module/hooks.nix
   ];
 
   programs.claude-code = {
@@ -24,7 +24,6 @@
       showTurnDuration = false;
       spinnerTipsEnabled = false;
       preferredNotifChannel = "terminal_bell";
-      hooks = import ./hooks.nix { inherit lib pkgs; };
     };
   };
 }
