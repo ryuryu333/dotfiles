@@ -16,6 +16,7 @@
       spinnerTipsEnabled = false;
       preferredNotifChannel = "terminal_bell";
       disableSkillShellExecution = true;
+      feedbackSurveyRate = 0;
     };
   };
 }
