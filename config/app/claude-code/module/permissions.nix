@@ -10,6 +10,7 @@ in
     defaultMode = "acceptEdits";
     disableBypassPermissionsMode = "disable";
     disableAutoMode = "disable";
+    denyInsteadOfPrompting = true;
     blockWritesOutsideWorkingDirectories = true;
     blockReadsOutsideWorkingDirectories = true;
     allow = map (domain: "WebFetch(domain:${domain})") webfetchAllowedDomains;
