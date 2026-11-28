@@ -5,6 +5,10 @@
   ...
 }:
 {
+  imports = [
+    ./module/sandbox.nix
+  ];
+
   programs.claude-code = {
     enable = true;
     package = llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.claude-code;
@@ -23,13 +27,6 @@
       showTurnDuration = false;
       spinnerTipsEnabled = false;
       preferredNotifChannel = "terminal_bell";
-      sandbox = {
-        enabled = true;
-        autoAllowBashIfSandboxed = true;
-        allowUnsandboxedCommands = false;
-        failIfUnavailable = true;
-        network.deniedDomains = [ "*" ];
-      };
       hooks = import ./hooks.nix { inherit lib pkgs; };
     };
     skills = ./skills;
