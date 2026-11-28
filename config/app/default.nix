@@ -18,6 +18,7 @@ let
     "home-manager-wsl"
     "home-manager-mac"
     "system-manager"
+    "nix-darwin"
   ];
 in
 builtins.listToAttrs (
