@@ -6,6 +6,7 @@ let
       hooks = import ../hooks { inherit lib pkgs; };
       allowedMcpServers = [ ];
       allowManagedMcpServersOnly = true;
+      disableRemoteControl = true;
     };
 in
 {

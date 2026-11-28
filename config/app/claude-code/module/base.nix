@@ -18,7 +18,6 @@
       disableSkillShellExecution = true;
       feedbackSurveyRate = 0;
       feedbackDrafts = "off";
-      disableRemoteControl = true;
     };
   };
 }
