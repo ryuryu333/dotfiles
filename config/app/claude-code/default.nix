@@ -8,6 +8,7 @@
   imports = [
     ./module/sandbox.nix
     ./module/permissions.nix
+    ./module/output-styles.nix
   ];
 
   programs.claude-code = {
@@ -25,6 +26,5 @@
     };
     skills = ./skills;
     rulesDir = ./rules;
-    outputStyles = import ./output-styles.nix { inherit lib; };
   };
 }
