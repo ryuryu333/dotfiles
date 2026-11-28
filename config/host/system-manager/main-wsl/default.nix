@@ -1,7 +1,7 @@
 { ... }:
 {
   imports = [
-    ./module/nixconf.nix
+    ./module/nixpkgs.nix
     ./module/user.nix
     ./module/wslconf.nix
     ./module/home-manager.nix
