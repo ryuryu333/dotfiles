@@ -44,7 +44,6 @@
         "sound": "on"
     },
     "task.allowAutomaticTasks": "off",
-    "terminal.integrated.defaultProfile.linux": "zsh",
     "terminal.integrated.initialHint": false,
     "editor.accessibilitySupport": "on",
     "workbench.statusBar.visible": false,
