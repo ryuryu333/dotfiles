@@ -8,6 +8,10 @@ let
       allowManagedMcpServersOnly = true;
       disableRemoteControl = true;
       sandbox = {
+        enabled = true;
+        autoAllowBashIfSandboxed = true;
+        allowUnsandboxedCommands = false;
+        failIfUnavailable = true;
         enableWeakerNestedSandbox = false;
         enableWeakerNetworkIsolation = false;
         allowAppleEvents = false;
@@ -17,6 +21,7 @@ let
           allowManagedReadPathsOnly = true;
         };
         network = {
+          deniedDomains = [ "*" ];
           allowManagedDomainsOnly = true;
           allowAllUnixSockets = false;
           allowLocalBinding = false;

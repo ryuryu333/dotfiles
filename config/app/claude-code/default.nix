@@ -5,7 +5,6 @@ in
   home-manager-common = {
     imports = [
       ./module/base.nix
-      ./module/sandbox.nix
       ./module/permissions.nix
       ./module/output-styles.nix
       ./module/skills.nix
