@@ -17,7 +17,8 @@
         "markdown.preview.breaks",
         "terminal.integrated.initialHint",
         "editor.accessibilitySupport",
-        "workbench.statusBar.visible"
+        "workbench.statusBar.visible",
+        "git.autoRepositoryDetection"
     ],
 
     "files.autoSave": "afterDelay",
@@ -30,6 +31,7 @@
     "diffEditor.ignoreTrimWhitespace": false,
     "workbench.startupEditor": "none",
     "git.openRepositoryInParentFolders": "never",
+    "git.autoRepositoryDetection": false,
     "remote.autoForwardPortsSource": "hybrid",
     "editor.unicodeHighlight.includeStrings": false,
     "files.autoGuessEncoding": true,
