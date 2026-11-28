@@ -22,4 +22,5 @@
   "Edit(**/.git/**)"
   "Read(**/.direnv/**)"
   "Read(**/.terraform/**)"
+  "RemoteTrigger"
 ]
