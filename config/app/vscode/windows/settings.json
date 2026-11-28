@@ -6,7 +6,20 @@
         "chat.tools.terminal.autoApprove",
         "chat.agent.maxRequests",
         "accessibility.signals.chatUserActionRequired",
-        "accessibility.signals.chatResponseReceived"
+        "accessibility.signals.chatResponseReceived",
+        "editor.unicodeHighlight.includeComments",
+        "editor.unicodeHighlight.nonBasicASCII",
+        "editor.unicodeHighlight.includeStrings",
+        "workbench.iconTheme",
+        "diffEditor.ignoreTrimWhitespace",
+        "workbench.startupEditor",
+        "git.openRepositoryInParentFolders",
+        "remote.autoForwardPortsSource",
+        "files.autoGuessEncoding",
+        "markdown.preview.breaks",
+        "terminal.integrated.initialHint",
+        "editor.accessibilitySupport",
+        "workbench.statusBar.visible"
     ],
 
     "files.autoSave": "afterDelay",
