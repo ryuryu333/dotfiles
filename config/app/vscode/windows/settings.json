@@ -3,9 +3,6 @@
         "files.autoSave",
         "editor.fontFamily",
         "editor.fontSize",
-        "plantuml.exportOutDir",
-        "plantuml.exportFormat",
-        "plantuml.exportSubFolder",
         "chat.tools.terminal.autoApprove",
         "chat.agent.maxRequests",
         "accessibility.signals.chatUserActionRequired",
@@ -24,11 +21,6 @@
     "git.openRepositoryInParentFolders": "never",
     "remote.autoForwardPortsSource": "hybrid",
     "editor.unicodeHighlight.includeStrings": false,
-    "plantuml.exportOutDir": ".",
-    "plantuml.exportFormat": "png",
-    "plantuml.exportSubFolder": false,
-    //"plantuml.jar": "C:\\Users\\sakur\\.plantuml\\plantuml-mit-1.2025.2.jar",
-    //"plantuml.render": "Local",
     "udon.baseDirectories": [
         
     ],
