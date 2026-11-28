@@ -9,6 +9,7 @@ in
   programs.claude-code.settings.permissions = {
     defaultMode = "acceptEdits";
     disableBypassPermissionsMode = "disable";
+    disableAutoMode = "disable";
     blockWritesOutsideWorkingDirectories = true;
     blockReadsOutsideWorkingDirectories = true;
     allow = map (domain: "WebFetch(domain:${domain})") webfetchAllowedDomains;
