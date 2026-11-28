@@ -1,5 +1,11 @@
-{ pkgs, ... }:
+{ pkgs, modulePaths, ... }:
+let
+  appApi = import modulePaths.appConfig;
+in
 {
+  imports = [
+    appApi.home-manager-wsl
+  ];
 
   home.packages = with pkgs; [
     # VSCode 拡張 Claude Code に必要、将来的には削除検討
