@@ -8,6 +8,7 @@ let
       allowManagedMcpServersOnly = true;
       disableRemoteControl = true;
       sandbox.filesystem.allowManagedReadPathsOnly = true;
+      sandbox.network.allowManagedDomainsOnly = true;
     };
 in
 {
