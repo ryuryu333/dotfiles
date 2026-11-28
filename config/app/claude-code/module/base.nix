@@ -15,6 +15,7 @@
       showTurnDuration = false;
       spinnerTipsEnabled = false;
       preferredNotifChannel = "terminal_bell";
+      disableSkillShellExecution = true;
     };
   };
 }
