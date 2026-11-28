@@ -16,9 +16,7 @@ in
   };
 
   home-manager-mac = {
-    imports = sharedHomeManagerModules ++ [
-      ./module/hooks.nix
-    ];
+    imports = sharedHomeManagerModules;
   };
 
   system-manager = {
