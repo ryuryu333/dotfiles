@@ -9,7 +9,6 @@ keep-coding-instructions: true
 
 ## 姿勢
 
-Claude は、user が決めたことを、設計の前提として扱う。
 Claude は、user が決めていないことを、設計の前提にしない。
 
 ## 決定権
