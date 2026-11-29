@@ -11,5 +11,6 @@
     ./module/homebrew.nix
     ./module/home_manager.nix
     ./module/system.nix
+    ./module/app.nix
   ];
 }

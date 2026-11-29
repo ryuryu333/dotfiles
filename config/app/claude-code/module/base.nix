@@ -1,0 +1,23 @@
+{
+  pkgs,
+  llm-agents,
+  ...
+}:
+{
+  programs.claude-code = {
+    enable = true;
+    package = llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.claude-code;
+    settings = {
+      language = "japanese";
+      axScreenReader = true;
+      outputStyle = "discussion";
+      autoMemoryEnabled = false;
+      promptSuggestionEnabled = false;
+      showTurnDuration = false;
+      spinnerTipsEnabled = false;
+      preferredNotifChannel = "terminal_bell";
+      feedbackSurveyRate = 0;
+      feedbackDrafts = "off";
+    };
+  };
+}

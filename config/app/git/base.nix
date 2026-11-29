@@ -10,4 +10,6 @@
       push.default = "current";
     };
   };
+
+  xdg.configFile."git/ignore".text = "";
 }

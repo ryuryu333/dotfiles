@@ -22,6 +22,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     nix-homebrew.url = "github:zhaofengli/nix-homebrew";
+    llm-agents.url = "github:numtide/llm-agents.nix";
     nix-versions.url = "github:vic/nix-versions";
   };
 
@@ -36,6 +37,7 @@
       nix-darwin,
       nix-homebrew,
       nix-versions,
+      llm-agents,
     }:
     let
       supportSystems = with flake-utils.lib.system; [
@@ -51,6 +53,7 @@
           nix-darwin
           nix-homebrew
           nix-versions
+          llm-agents
           ;
         module = dotfiles-private.homeManagerModules.git-email;
       };
@@ -78,10 +81,8 @@
         };
       in
       {
-        formatter = pkgs.nixfmt-tree;
-
         devShells = {
-          winget = pkgs.mkShell {
+         config = pkgs.mkShell {
             packages = with pkgs; [
               go-task
               nickel
@@ -91,6 +92,8 @@
                 p.bats-assert
                 p.bats-support
               ]))
+              jq
+              nixfmt
             ];
           };
           infra = pkgs.mkShell {
@@ -106,7 +109,7 @@
               export NICKEL_IMPORT_PATH="$PWD/infra/github"
             '';
           };
-          default = self.devShells.${system}.infra;
+          default = self.devShells.${system}.config;
         };
       }
     );
