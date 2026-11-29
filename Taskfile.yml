@@ -47,7 +47,7 @@ tasks:
   fmt:
     desc: Format nix files
     cmds:
-      - cmd: nix fmt
+      - cmd: git ls-files -z '*.nix' | xargs -0 nixfmt
 
   first_switch:
     desc: First time setup for home-manager and nix-darwin (only macOS)

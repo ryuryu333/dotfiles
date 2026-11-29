@@ -81,8 +81,6 @@
         };
       in
       {
-        formatter = pkgs.nixfmt-tree;
-
         devShells = {
          config = pkgs.mkShell {
             packages = with pkgs; [
@@ -95,6 +93,7 @@
                 p.bats-support
               ]))
               jq
+              nixfmt
             ];
           };
           infra = pkgs.mkShell {
