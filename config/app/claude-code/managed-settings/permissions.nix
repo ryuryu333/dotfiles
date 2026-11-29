@@ -40,6 +40,7 @@ in
       "Read(**/.terraform/**)"
       "RemoteTrigger"
       "EnterPlanMode"
+      "AskUserQuestion"
     ];
   };
 }
