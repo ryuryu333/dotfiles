@@ -4,6 +4,7 @@ let
     {
       strictPluginOnlyCustomization = [ "hooks" ];
       hooks = import ../hooks { inherit lib pkgs; };
+      allowManagedHooksOnly = true;
       allowedMcpServers = [ ];
       allowManagedMcpServersOnly = true;
       disableRemoteControl = true;
