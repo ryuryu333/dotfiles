@@ -11,6 +11,7 @@
       language = "japanese";
       axScreenReader = true;
       outputStyle = "discussion";
+      autoMemoryEnabled = false;
       promptSuggestionEnabled = false;
       showTurnDuration = false;
       spinnerTipsEnabled = false;
