@@ -2,6 +2,8 @@
 lib.mergeAttrsList [
   (import ./hooks.nix { inherit lib pkgs; })
   (import ./mcp.nix)
+  (import ./permissions.nix { inherit lib; })
   (import ./remote-control.nix)
   (import ./sandbox.nix)
+  (import ./skills.nix)
 ]
