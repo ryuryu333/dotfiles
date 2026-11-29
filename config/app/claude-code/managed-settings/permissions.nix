@@ -39,6 +39,7 @@ in
       "Read(**/.direnv/**)"
       "Read(**/.terraform/**)"
       "RemoteTrigger"
+      "EnterPlanMode"
     ];
   };
 }
