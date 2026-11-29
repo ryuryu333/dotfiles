@@ -1,0 +1,4 @@
+{
+  allowedMcpServers = [ ];
+  allowManagedMcpServersOnly = true;
+}
