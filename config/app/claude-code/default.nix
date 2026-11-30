@@ -12,6 +12,12 @@ in
     ];
   };
 
+  home-manager-wsl = {
+    imports = [
+      ./module/telemetry.nix
+    ];
+  };
+
   system-manager = {
     imports = [
       managedSettings.system-manager
