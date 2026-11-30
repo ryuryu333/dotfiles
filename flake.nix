@@ -109,6 +109,14 @@
               export NICKEL_IMPORT_PATH="$PWD/infra/github"
             '';
           };
+          telemetry = pkgs.mkShell {
+            packages = with pkgs; [
+              go-task
+              bash
+              curl
+              jq
+            ];
+          };
           default = self.devShells.${system}.config;
         };
       }
