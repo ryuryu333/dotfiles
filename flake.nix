@@ -117,7 +117,7 @@
               jq
             ];
           };
-          default = self.devShells.${system}.config;
+          default = self.devShells.${system}.telemetry;
         };
       }
     );
