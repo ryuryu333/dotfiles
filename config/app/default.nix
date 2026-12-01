@@ -1,6 +1,6 @@
 let
-  collectTargetTypeModules =
-    lib: targetType:
+  importApps =
+    lib:
     let
       hasApiFile = directoryName: builtins.pathExists (./. + "/${directoryName}/default.nix");
     in
@@ -8,12 +8,32 @@ let
       (lib.filterAttrs (_: type: type == "directory"))
       builtins.attrNames
       (builtins.filter hasApiFile)
-      (map (directoryName: import (./. + "/${directoryName}")))
+      (map (directoryName: {
+        name = directoryName;
+        value = import (./. + "/${directoryName}");
+      }))
+    ];
+
+  collectTargetTypeModules =
+    lib: targetType:
+    lib.pipe (importApps lib) [
+      (map (app: app.value))
       (builtins.filter (attrs: builtins.hasAttr targetType attrs))
       (map (attrs: attrs.${targetType}))
     ];
 
-  apiTypes = [
+  collectFlakeOutputs =
+    pkgs:
+    pkgs.lib.pipe (importApps pkgs.lib) [
+      (builtins.filter (app: builtins.hasAttr "flake-output" app.value))
+      (map (app: {
+        inherit (app) name;
+        value = app.value.flake-output { inherit pkgs; };
+      }))
+      builtins.listToAttrs
+    ];
+
+  moduleTargetTypes = [
     "home-manager-common"
     "home-manager-wsl"
     "home-manager-mac"
@@ -22,12 +42,15 @@ let
   ];
 in
 builtins.listToAttrs (
-  map (apiName: {
-    name = apiName;
+  map (targetType: {
+    name = targetType;
     value =
       { lib, ... }:
       {
-        imports = collectTargetTypeModules lib apiName;
+        imports = collectTargetTypeModules lib targetType;
       };
-  }) apiTypes
+  }) moduleTargetTypes
 )
+// {
+  flake-output = collectFlakeOutputs;
+}

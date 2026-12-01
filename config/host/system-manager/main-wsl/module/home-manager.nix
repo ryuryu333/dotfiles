@@ -1,6 +1,7 @@
 {
   user,
   home,
+  dotfiles,
   modulePaths,
   nix-versions,
   llm-agents,
@@ -17,6 +18,7 @@
         llm-agents
         user
         home
+        dotfiles
         ;
     };
     users.${user} = {

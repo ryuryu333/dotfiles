@@ -9,6 +9,13 @@ in
       ./module/output-styles.nix
       ./module/skills.nix
       ./module/rules.nix
+      ./module/process-wrapper.nix
+    ];
+  };
+
+  home-manager-wsl = {
+    imports = [
+      ./module/telemetry.nix
     ];
   };
 
@@ -23,4 +30,11 @@ in
       managedSettings.nix-darwin
     ];
   };
+
+  flake-output =
+    { pkgs }:
+    {
+      mcpConfigVariable = (import ./process-wrapper { inherit pkgs; }).mcpConfigVariable;
+      mcpConfigs = (import ./mcp { inherit pkgs; }).mcpConfigs;
+    };
 }

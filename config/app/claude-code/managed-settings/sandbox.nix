@@ -10,7 +10,7 @@
     allowNestedUserNamespaces = false;
     filesystem = {
       disabled = false;
-      allowManagedReadPathsOnly = true;
+      allowManagedReadPathsOnly = false;
     };
     network = {
       deniedDomains = [ "*" ];

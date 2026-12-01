@@ -7,7 +7,8 @@
 
   inputs = {
     dotfiles-private.url = "git+ssh://git@github.com/ryuryu333/dotfiles-private.git";
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
+    # nixpkgs.url = "github:nixos/nixpkgs/nixpkgs-unstable";
+    nixpkgs.url = "github:nixos/nixpkgs/nixpkgs-26.11";
     flake-utils.url = "github:numtide/flake-utils";
     home-manager = {
       url = "github:nix-community/home-manager";
@@ -109,8 +110,23 @@
               export NICKEL_IMPORT_PATH="$PWD/infra/github"
             '';
           };
-          default = self.devShells.${system}.config;
+          telemetry =
+            let
+              claudeCode = self.exports.${system}.claude-code;
+            in
+            pkgs.mkShell {
+              packages = with pkgs; [
+                go-task
+                bash
+                curl
+                jq
+              ];
+              env.${claudeCode.mcpConfigVariable.name} = "${claudeCode.mcpConfigs.greptimedb-mcp-server}";
+            };
+          default = self.devShells.${system}.telemetry;
         };
+
+        exports = (import ./config/app).flake-output pkgs;
       }
     );
 }

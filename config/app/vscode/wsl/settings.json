@@ -1,8 +1,0 @@
-{
-  "terminal.integrated.profiles.linux": {
-    "zsh": {
-      "path": "/home/ryu/.nix-profile/bin/zsh"
-    }
-  },
-  "terminal.integrated.defaultProfile.linux": "zsh"
-}
