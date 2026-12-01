@@ -10,14 +10,18 @@ let
     ))
   ];
 in
-pkgs.lib.pipe serverConfigs [
-  (builtins.mapAttrs (
-    mcpName: serverConfig:
-    pkgs.writeTextFile {
-      name = "${mcpName}.json";
-      text = builtins.toJSON {
-        mcpServers.${mcpName} = serverConfig;
-      };
-    }
-  ))
-]
+{
+  inherit serverConfigs;
+
+  mcpConfigs = pkgs.lib.pipe serverConfigs [
+    (builtins.mapAttrs (
+      mcpName: serverConfig:
+      pkgs.writeTextFile {
+        name = "${mcpName}.json";
+        text = builtins.toJSON {
+          mcpServers.${mcpName} = serverConfig;
+        };
+      }
+    ))
+  ];
+}
