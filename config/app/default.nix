@@ -33,7 +33,7 @@ let
       builtins.listToAttrs
     ];
 
-  apiTypes = [
+  moduleTargetTypes = [
     "home-manager-common"
     "home-manager-wsl"
     "home-manager-mac"
@@ -49,7 +49,7 @@ builtins.listToAttrs (
       {
         imports = collectTargetTypeModules lib apiName;
       };
-  }) apiTypes
+  }) moduleTargetTypes
 )
 // {
   flake-output = collectFlakeOutputs;
