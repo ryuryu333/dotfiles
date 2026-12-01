@@ -17,7 +17,7 @@ managed settings により、プロジェクトのスコープの設定が効く
 
 ## devshell ごとの MCP の選択
 
-MCP は、必要なときにのみ Claude から見え、使える状態とする。
+MCP は、必要なときにのみ Claude に提供する。
 MCP が必要かどうかは、プロジェクトではなく作業の目的で決まる。
 作業の目的ごとの devshell で、導入する MCP を選ぶ。
 
