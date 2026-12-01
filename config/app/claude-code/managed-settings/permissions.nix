@@ -1,9 +1,12 @@
-{ lib }:
+{ lib, pkgs }:
 let
   webfetchAllowedDomains = lib.pipe (builtins.readFile ../webfetch-allowed-domain-list.txt) [
     (lib.splitString "\n")
     (builtins.filter (line: line != ""))
   ];
+
+  mcp = import ../mcp { inherit pkgs; };
+  mcpNames = builtins.attrNames mcp.serverConfigs;
 in
 {
   allowManagedPermissionRulesOnly = true;
@@ -13,7 +16,11 @@ in
     denyInsteadOfPrompting = true;
     blockWritesOutsideWorkingDirectories = true;
     blockReadsOutsideWorkingDirectories = true;
-    allow = map (domain: "WebFetch(domain:${domain})") webfetchAllowedDomains;
+    allow =
+      map (domain: "WebFetch(domain:${domain})") webfetchAllowedDomains
+      ++ lib.pipe mcpNames [
+        (map (mcpName: "mcp__${mcpName}"))
+      ];
     deny = [
       # 環境変数のファイル。見本は除外する
       "Read(.env)"
