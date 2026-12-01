@@ -14,7 +14,7 @@ let
       }))
     ];
 
-  collectTargetTypeApis =
+  collectTargetTypeModules =
     lib: targetType:
     lib.pipe (importApps lib) [
       (map (app: app.value))
@@ -47,7 +47,7 @@ builtins.listToAttrs (
     value =
       { lib, ... }:
       {
-        imports = collectTargetTypeApis lib apiName;
+        imports = collectTargetTypeModules lib apiName;
       };
   }) apiTypes
 )
