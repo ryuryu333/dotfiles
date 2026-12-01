@@ -1,4 +1,4 @@
-# Claude Code
+# Claude Code の検討の記録
 
 ## 将来の検討事項
 
