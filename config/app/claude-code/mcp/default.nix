@@ -1,25 +1,22 @@
 { pkgs }:
 let
-  servers = pkgs.lib.pipe (builtins.readDir ./.) [
-    (pkgs.lib.filterAttrs (_: type: type == "directory"))
+  serverConfigs = pkgs.lib.pipe (builtins.readDir ./.) [
+    (pkgs.lib.filterAttrs (_: fileType: fileType == "directory"))
     (builtins.mapAttrs (
-      name: _:
-      import (./. + "/${name}") {
+      mcpName: _:
+      import (./. + "/${mcpName}") {
         inherit (pkgs) lib callPackage;
       }
     ))
   ];
 in
-pkgs.lib.pipe (builtins.readDir ./.) [
-  (pkgs.lib.filterAttrs (_: type: type == "directory"))
+pkgs.lib.pipe serverConfigs [
   (builtins.mapAttrs (
-    name: _:
+    mcpName: serverConfig:
     pkgs.writeTextFile {
-      name = "${name}.json";
+      name = "${mcpName}.json";
       text = builtins.toJSON {
-        mcpServers.${name} = import (./. + "/${name}") {
-          inherit (pkgs) lib callPackage;
-        };
+        mcpServers.${mcpName} = serverConfig;
       };
     }
   ))
