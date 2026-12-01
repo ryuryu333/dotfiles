@@ -29,4 +29,10 @@ in
       managedSettings.nix-darwin
     ];
   };
+
+  flake-output =
+    { pkgs }:
+    {
+      mcpConfigs = import ./mcp { inherit pkgs; };
+    };
 }

@@ -1,10 +1,6 @@
-{
-  lib,
-  callPackage,
-  src,
-}:
+{ lib, callPackage }:
 let
-  package = callPackage ./package.nix { inherit src; };
+  package = callPackage ./package.nix { };
 in
 {
   type = "stdio";
