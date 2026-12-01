@@ -7,7 +7,7 @@
 
   inputs = {
     dotfiles-private.url = "git+ssh://git@github.com/ryuryu333/dotfiles-private.git";
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
+    nixpkgs.url = "github:nixos/nixpkgs/nixpkgs-unstable";
     flake-utils.url = "github:numtide/flake-utils";
     home-manager = {
       url = "github:nix-community/home-manager";
