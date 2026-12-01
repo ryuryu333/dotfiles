@@ -1,5 +1,5 @@
 let
-  collectTargetTypeModules =
+  collectTargetTypeApis =
     lib: targetType:
     let
       hasApiFile = directoryName: builtins.pathExists (./. + "/${directoryName}/default.nix");
@@ -27,7 +27,7 @@ builtins.listToAttrs (
     value =
       { lib, ... }:
       {
-        imports = collectTargetTypeModules lib apiName;
+        imports = collectTargetTypeApis lib apiName;
       };
   }) apiTypes
 )
