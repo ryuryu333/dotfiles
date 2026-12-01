@@ -18,7 +18,7 @@
         "terminal.integrated.initialHint",
         "editor.accessibilitySupport",
         "workbench.statusBar.visible",
-        "git.autoRepositoryDetection"
+        "editor.inlineSuggest.enabled"
     ],
 
     "files.autoSave": "afterDelay",
@@ -47,4 +47,5 @@
     "terminal.integrated.initialHint": false,
     "editor.accessibilitySupport": "on",
     "workbench.statusBar.visible": false,
+    "editor.inlineSuggest.enabled": false,
 }
