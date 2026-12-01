@@ -25,6 +25,10 @@
     nix-homebrew.url = "github:zhaofengli/nix-homebrew";
     llm-agents.url = "github:numtide/llm-agents.nix";
     nix-versions.url = "github:vic/nix-versions";
+    greptimedb-mcp-server = {
+      url = "github:GreptimeTeam/greptimedb-mcp-server/v0.6.1";
+      flake = false;
+    };
   };
 
   outputs =
@@ -39,6 +43,7 @@
       nix-homebrew,
       nix-versions,
       llm-agents,
+      greptimedb-mcp-server,
     }:
     let
       supportSystems = with flake-utils.lib.system; [
