@@ -9,6 +9,7 @@ in
       ./module/output-styles.nix
       ./module/skills.nix
       ./module/rules.nix
+      ./module/process-wrapper.nix
     ];
   };
 
