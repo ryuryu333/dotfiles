@@ -51,3 +51,6 @@ builtins.listToAttrs (
       };
   }) apiTypes
 )
+// {
+  flake-output = collectFlakeOutputs;
+}
