@@ -121,7 +121,7 @@
               bash
               curl
               jq
-              (callPackage ./telemetry/mcp/package.nix { src = greptimedb-mcp-server; })
+              (callPackage ./telemetry/mcp/launcher.nix { src = greptimedb-mcp-server; })
             ];
           };
           default = self.devShells.${system}.telemetry;
