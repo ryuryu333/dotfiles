@@ -22,6 +22,7 @@ let
       user = "ryu";
       hostname = "main";
       home = "/home/ryu";
+      dotfiles = "/home/ryu/dev/dotfiles";
     };
     # MacBook Pro M1
     mac = {
@@ -36,7 +37,12 @@ in
   systemConfigs = {
     main_wsl = system-manager.lib.makeSystemConfig {
       specialArgs = {
-        inherit (my_pc.wsl) user hostPlatform home;
+        inherit (my_pc.wsl)
+          user
+          hostPlatform
+          home
+          dotfiles
+          ;
         inherit modulePaths nix-versions llm-agents;
       };
       modules = [
