@@ -1,16 +1,19 @@
 {
   lib,
   python3Packages,
-  src,
+  fetchFromGitHub,
 }:
-let
-  pyproject = lib.importTOML "${src}/pyproject.toml";
-in
-python3Packages.buildPythonApplication {
-  pname = pyproject.project.name;
-  inherit (pyproject.project) version;
-  inherit src;
+python3Packages.buildPythonApplication rec {
+  pname = "greptimedb-mcp-server";
+  version = "0.6.1";
   pyproject = true;
+
+  src = fetchFromGitHub {
+    owner = "GreptimeTeam";
+    repo = "greptimedb-mcp-server";
+    rev = "v${version}";
+    hash = "sha256-Pcb+1QOXDaHSHgoI4q3hZOVvobGoHMtbOWjfygd/7PE=";
+  };
 
   build-system = with python3Packages; [
     hatchling
