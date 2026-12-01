@@ -1,4 +1,19 @@
 let
+  importApps =
+    lib:
+    let
+      hasApiFile = directoryName: builtins.pathExists (./. + "/${directoryName}/default.nix");
+    in
+    lib.pipe (builtins.readDir ./.) [
+      (lib.filterAttrs (_: type: type == "directory"))
+      builtins.attrNames
+      (builtins.filter hasApiFile)
+      (map (directoryName: {
+        name = directoryName;
+        value = import (./. + "/${directoryName}");
+      }))
+    ];
+
   collectTargetTypeApis =
     lib: targetType:
     let
