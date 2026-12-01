@@ -205,23 +205,6 @@
         "type": "github"
       }
     },
-    "greptimedb-mcp-server": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1791797193,
-        "narHash": "sha256-Pcb+1QOXDaHSHgoI4q3hZOVvobGoHMtbOWjfygd/7PE=",
-        "owner": "GreptimeTeam",
-        "repo": "greptimedb-mcp-server",
-        "rev": "5347e7e380027814fb7b70fc15f08fc380b76d26",
-        "type": "github"
-      },
-      "original": {
-        "owner": "GreptimeTeam",
-        "ref": "v0.6.1",
-        "repo": "greptimedb-mcp-server",
-        "type": "github"
-      }
-    },
     "home-manager": {
       "inputs": {
         "nixpkgs": [
@@ -419,7 +402,6 @@
       "inputs": {
         "dotfiles-private": "dotfiles-private",
         "flake-utils": "flake-utils",
-        "greptimedb-mcp-server": "greptimedb-mcp-server",
         "home-manager": "home-manager",
         "llm-agents": "llm-agents",
         "nix-darwin": "nix-darwin",
