@@ -42,12 +42,12 @@ let
   ];
 in
 builtins.listToAttrs (
-  map (apiName: {
-    name = apiName;
+  map (targetType: {
+    name = targetType;
     value =
       { lib, ... }:
       {
-        imports = collectTargetTypeModules lib apiName;
+        imports = collectTargetTypeModules lib targetType;
       };
   }) moduleTargetTypes
 )
