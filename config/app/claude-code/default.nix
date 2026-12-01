@@ -33,6 +33,6 @@ in
   flake-output =
     { pkgs }:
     {
-      mcpConfigs = import ./mcp { inherit pkgs; };
+      mcpConfigs = (import ./mcp { inherit pkgs; }).mcpConfigs;
     };
 }
