@@ -22,6 +22,17 @@ let
       (map (attrs: attrs.${targetType}))
     ];
 
+  collectFlakeOutputs =
+    pkgs:
+    pkgs.lib.pipe (importApps pkgs.lib) [
+      (builtins.filter (app: builtins.hasAttr "flake-output" app.value))
+      (map (app: {
+        inherit (app) name;
+        value = app.value.flake-output { inherit pkgs; };
+      }))
+      builtins.listToAttrs
+    ];
+
   apiTypes = [
     "home-manager-common"
     "home-manager-wsl"
