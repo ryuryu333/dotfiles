@@ -4,5 +4,6 @@
       "path": "/home/ryu/.nix-profile/bin/zsh"
     }
   },
-  "terminal.integrated.defaultProfile.linux": "zsh"
+  "terminal.integrated.defaultProfile.linux": "zsh",
+  "claudeCode.claudeProcessWrapper": "/home/ryu/.nix-profile/bin/claude-process-wrapper"
 }
