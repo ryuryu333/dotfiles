@@ -403,3 +403,37 @@ in
 - その関数が返す、アプリの名前と値の組の形は、flake の出力の集め方に合わせたものである。
 - そのため、名前を使わないモジュールの側は、組から値を取り出し直していた。
 - レビュー後は、共通する読み込みだけを importApps が受け持ち、取り出しと集め方は、値の性質ごとの関数が受け持つ。
+
+## 10. 読み方を決める記述を、それに従う記述の後ろに置いた
+
+### 背景
+
+- 管理設定の MCP の部分を構築する処理で、MCP サーバーの allowlist を作る記述と、管理設定の allowlist だけを有効にする記述を並べていた。
+- allowlist を作る記述を書き換え、二つの記述の並びは、書き換える前のまま残した。
+
+### レビュー前
+
+```nix
+{
+  allowedMcpServers = lib.pipe mcp.serverConfigs [ ... ];
+  allowManagedMcpServersOnly = true;
+}
+```
+
+### レビュー後
+
+```nix
+{
+  allowManagedMcpServersOnly = true;
+  allowedMcpServers = lib.pipe mcp.serverConfigs [ ... ];
+}
+```
+
+### 指摘理由
+
+- attrset の中の記述の並びは、構築の結果を変えない。
+- 記述の並びが決めるのは、読み手がどの情報を先に知り、どの情報を後に知るかである。
+- allowManagedMcpServersOnly は、管理設定の allowlist だけを有効にすることを表す。
+- これは、allowedMcpServers で作る一覧が、どのような効力を持つかを決める情報である。
+- レビュー前は、読み手は、一覧の作り方を読んだ後に、その一覧の効力を知る並びだった。
+- レビュー後は、読み手は、一覧の効力を先に知り、そのうえで一覧の作り方を読める。
