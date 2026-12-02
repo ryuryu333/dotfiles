@@ -120,6 +120,7 @@
                 bash
                 curl
                 jq
+                nixfmt
               ];
               env.${claudeCode.mcpConfigVariable.name} = "${claudeCode.mcpConfigs.greptimedb-mcp-server}";
             };
