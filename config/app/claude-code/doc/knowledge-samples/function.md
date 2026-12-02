@@ -318,3 +318,88 @@ startCommand = ''
 - レビュー後は、実際に打つコマンドに近い形で書かれ、読み手はそのままコマンドとして読める。
 - 特別な処理が要る値は、コマンドに埋め込む前に分岐や変換を済ませれば、コマンドの中を実際の形に保てる。
 - これは、責務の境界を徹底するという考え方を、コマンドの書き方に当てはめたものである。
+
+## 9. 性質の異なる値を、一つの関数で集めた
+
+### 背景
+
+- 統合する層の default.nix が、各アプリのフォルダから、モジュールと flake の出力をそれぞれ集めていた。
+- 二つを集める処理を、一つの関数で書いていた。
+
+### レビュー前
+
+```nix
+let
+  collectApis =
+    lib: targetType:
+    lib.pipe (importApps lib) [
+      (builtins.filter (app: builtins.hasAttr targetType app.value))
+      (map (app: {
+        inherit (app) name;
+        value = app.value.${targetType};
+      }))
+    ];
+in
+{
+  home-manager-common =
+    { lib, ... }:
+    {
+      imports = map (api: api.value) (collectApis lib "home-manager-common");
+    };
+
+  flake-output =
+    pkgs:
+    builtins.listToAttrs (
+      map (api: {
+        inherit (api) name;
+        value = api.value { inherit pkgs; };
+      }) (collectApis pkgs.lib "flake-output")
+    );
+}
+```
+
+### レビュー後
+
+```nix
+let
+  collectTargetTypeModules =
+    lib: targetType:
+    lib.pipe (importApps lib) [
+      (map (app: app.value))
+      (builtins.filter (attrs: builtins.hasAttr targetType attrs))
+      (map (attrs: attrs.${targetType}))
+    ];
+
+  collectFlakeOutputs =
+    pkgs:
+    pkgs.lib.pipe (importApps pkgs.lib) [
+      (builtins.filter (app: builtins.hasAttr "flake-output" app.value))
+      (map (app: {
+        inherit (app) name;
+        value = app.value.flake-output { inherit pkgs; };
+      }))
+      builtins.listToAttrs
+    ];
+in
+{
+  home-manager-common =
+    { lib, ... }:
+    {
+      imports = collectTargetTypeModules lib "home-manager-common";
+    };
+
+  flake-output = collectFlakeOutputs;
+}
+```
+
+### 指摘理由
+
+- この事例のモジュールと flake の出力は、性質の異なる値である。
+- モジュールは、アプリの名前を付けずに imports へ並べる値である。
+- flake の出力は、pkgs を渡して呼び出し、アプリの名前を付けて集める値である。
+- 二つに共通するのは、アプリのフォルダを見つけて読み込む処理である。
+- 読み込んだ後に何を取り出し、どの形で集めるかは、値の性質ごとに異なる。
+- レビュー前は、取り出しと集め方までを、一つの関数で扱っていた。
+- その関数が返す、アプリの名前と値の組の形は、flake の出力の集め方に合わせたものである。
+- そのため、名前を使わないモジュールの側は、組から値を取り出し直していた。
+- レビュー後は、共通する読み込みだけを importApps が受け持ち、取り出しと集め方は、値の性質ごとの関数が受け持つ。
