@@ -230,3 +230,46 @@ flake-output =
 - その結果、一つの差分の中に、前のレビューで見た部分と、レビューを受けて新しく変わった部分が混ざった。
 - 読み手は、どこが新しい変更で、どこがレビュー済みかを、差分から区別できなかった。
 - レビュー後は、依存される servers を先に出し、そのレビューが済んでから、依存する側を出している。
+
+## 5. 既存の配置を変えられない前提とし、動かすための回避策を選んだ
+
+### 背景
+
+- VS Code の WSL 側の設定ファイルを、Home Manager で管理する形に移していた。
+- 設定ファイルは、宣言的に管理することが要件だった。
+- Home Manager には、リポジトリの中のファイルを指すリンクを、宣言的に置く仕組みがある。
+- 設定ファイルの置き場所は、Claude が書き換えられるリポジトリの中の場所だった。
+- そのため、リンクで置くと、Claude が VS Code の設定を書き換えられた。
+
+### レビュー前
+
+```nix
+{ config, lib, ... }:
+{
+  home.activation.vscodeMachineSettings = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+    run install -D -m 644 ${../wsl/settings.json} \
+      ${config.home.homeDirectory}/.vscode-server/data/Machine/settings.json
+  '';
+}
+```
+
+### レビュー後
+
+```nix
+# 設定ファイルを wsl/settings.json から wsl/credentials/settings.json へ移した
+{ config, dotfiles, ... }:
+{
+  home.file.".vscode-server/data/Machine/settings.json".source =
+    config.lib.file.mkOutOfStoreSymlink "${dotfiles}/config/app/vscode/wsl/credentials/settings.json";
+}
+```
+
+### 指摘理由
+
+- リンクで置くと Claude が書き換えられる、という問題は、設定ファイルの置き場所から生じていた。
+- 置き場所は、この変更の中で変えられる構成の一部だった。
+- レビュー前は、置き場所を変えられない前提として扱い、その前提のもとで動く手続き的な方法を選んでいた。
+- この方法は、宣言的に管理するという要件を手放して、問題を避けるものだった。
+- レビュー前は、既存の前提を守ることを、設計の妥当性より優先していた。
+- レビュー後は、設定ファイルを、Claude が読めない credentials のフォルダに移し、宣言的なリンクで置いている。
+- 問題の原因である置き場所を変えたことで、宣言的なリンクのまま、問題は生じなくなった。
