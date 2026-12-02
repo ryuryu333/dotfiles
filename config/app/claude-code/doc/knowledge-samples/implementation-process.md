@@ -155,3 +155,45 @@ builtins.listToAttrs (
 - この事例では、途中の状態で動き続けることは要件になかった。
 - そのため、二つをまとめることは、要件にない後方互換を保つことにあたる。
 - レビュー後は、追加と乗せ換えを、別の変更にしている。
+
+## 3. まだない実装の約束を、先に公開した
+
+### 背景
+
+- Claude Code の起動ラッパーは、環境変数で受け取った MCP の設定を、Claude Code に渡す予定だった。
+- flake の出力に、その環境変数の名前と説明を、mcpConfigVariable として公開していた。
+- ラッパーは、まだ作っていなかった。
+
+### レビュー前
+
+```nix
+flake-output =
+  { pkgs }:
+  {
+    mcpConfigVariable = {
+      name = "CLAUDE_WRAPPER_MCP_CONFIG";
+      description = "...";
+    };
+    mcpConfigs = import ./mcp { inherit pkgs; };
+  };
+```
+
+### レビュー後
+
+```nix
+flake-output =
+  { pkgs }:
+  {
+    mcpConfigs = import ./mcp { inherit pkgs; };
+  };
+```
+
+### 指摘理由
+
+- mcpConfigVariable は、ラッパーが環境変数をどう読むかという約束を、外に示す値である。
+- この約束を守るのは、ラッパーの実装である。
+- 公開する値は、それが示す約束を守る実装に依存する。
+- レビュー前は、ラッパーがない時点で、この値を公開していた。
+- その時点の mcpConfigVariable は、どの実装の振る舞いも表していなかった。
+- レビュー前は、依存される側のラッパーより先に、依存する側の公開を作っていた。
+- レビュー後は、mcpConfigVariable を外し、ラッパーを作るときに、ラッパーと一緒に足している。
