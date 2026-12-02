@@ -142,3 +142,50 @@ startCommand = ''
 - settings は、その attrset が設定ファイルから来たという、関数の外の知識を表す。
 - レビュー前の名前は、受け取るものの内容に反して、関数の外の知識に依存していた。
 - 関数の外の知識を知ることは、この関数の責務の境界を越える。
+
+## 6. 関数の引数に、何であるかを表さない一般的な名前を付けた
+
+### 背景
+
+- MCP の層で、MCP の名前を鍵、サーバーの設定を値とする attrset から、各 MCP の設定の JSON を作っていた。
+- builtins.mapAttrs に渡す無名関数の引数と、attrset に、名前を付けていた。
+
+### レビュー前
+
+```nix
+configs = pkgs.lib.pipe servers [
+  (builtins.mapAttrs (
+    name: server:
+    pkgs.writeTextFile {
+      name = "${name}.json";
+      text = builtins.toJSON {
+        mcpServers.${name} = server;
+      };
+    }
+  ))
+];
+```
+
+### レビュー後
+
+```nix
+configs = pkgs.lib.pipe serverConfigs [
+  (builtins.mapAttrs (
+    mcpName: serverConfig:
+    pkgs.writeTextFile {
+      name = "${mcpName}.json";
+      text = builtins.toJSON {
+        mcpServers.${mcpName} = serverConfig;
+      };
+    }
+  ))
+];
+```
+
+### 指摘理由
+
+- 引数の名前は、関数が受け取るものが何であるかを表す。
+- この関数が受け取るのは、MCP の名前と、そのサーバーの設定である。
+- name は、何の名前であるかを表さない。
+- server と servers は、サーバーそのものを表し、受け取る値がサーバーの設定であることを表さない。
+- レビュー前の名前では、受け取るものが何であるかは、mapAttrs の仕様と、servers を作る処理をたどらないと読み取れなかった。
