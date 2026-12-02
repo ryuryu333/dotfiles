@@ -83,7 +83,7 @@
       in
       {
         devShells = {
-         config = pkgs.mkShell {
+          config = pkgs.mkShell {
             packages = with pkgs; [
               go-task
               nickel

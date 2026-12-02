@@ -5,17 +5,17 @@ in
   system-manager =
     { lib, pkgs, ... }:
     {
-      environment.etc."claude-code/managed-settings.json".text = builtins.toJSON (
-        managedSettings { inherit lib pkgs; }
-      );
+      environment.etc."claude-code/managed-settings.json".text = builtins.toJSON (managedSettings {
+        inherit lib pkgs;
+      });
     };
 
   nix-darwin =
     { lib, pkgs, ... }:
     {
-      environment.etc."claude-code/managed-settings.json".text = builtins.toJSON (
-        managedSettings { inherit lib pkgs; }
-      );
+      environment.etc."claude-code/managed-settings.json".text = builtins.toJSON (managedSettings {
+        inherit lib pkgs;
+      });
 
       system.activationScripts.postActivation.text =
         let
