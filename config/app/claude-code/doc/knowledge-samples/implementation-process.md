@@ -66,3 +66,92 @@ builtins.listToAttrs (
 - 変更の前は、公開 API がモジュールだけで、名前の範囲と中身の範囲が一致していた。
 - 変更の後は、名前の範囲が中身より広くなり、並ぶ二つの関数の違いが名前から読み取れなくなった。
 - レビュー前の変更は、足した処理だけを評価し、変更した箇所の外への影響を評価していなかった。
+
+## 2. 新しい定義の追加と、既存の関数の乗せ換えを、一つの変更でした
+
+### 背景
+
+- 統合する層の default.nix で、アプリのフォルダを見つけて読み込む処理を、importApps という新しい定義に切り出していた。
+- 既存の collectTargetTypeApis は、同じ読み込みを中に持っていた。
+- この変更は再設計の途中で、途中の状態で動き続けることは要件になかった。
+
+### レビュー前
+
+一つの変更で、importApps を足し、collectTargetTypeApis をそれに乗せ換えた。
+
+```diff
+ let
+-  collectTargetTypeApis =
+-    lib: targetType:
++  importApps =
++    lib:
+     let
+       hasApiFile = ...;
+     in
+     lib.pipe (builtins.readDir ./.) [
+       ...
+-      (map (directoryName: import (./. + "/${directoryName}")))
++      (map (directoryName: {
++        name = directoryName;
++        value = import (./. + "/${directoryName}");
++      }))
++    ];
++
++  collectTargetTypeApis =
++    lib: targetType:
++    lib.pipe (importApps lib) [
++      (map (app: app.value))
+       (builtins.filter (attrs: builtins.hasAttr targetType attrs))
+       (map (attrs: attrs.${targetType}))
+     ];
+```
+
+### レビュー後
+
+一つ目の変更で、importApps だけを足した。
+
+```diff
+ let
++  importApps =
++    lib:
++    let
++      hasApiFile = ...;
++    in
++    lib.pipe (builtins.readDir ./.) [
++      ...
++      (map (directoryName: {
++        name = directoryName;
++        value = import (./. + "/${directoryName}");
++      }))
++    ];
++
+   collectTargetTypeApis =
+```
+
+二つ目の変更で、collectTargetTypeApis を importApps に乗せ換えた。
+
+```diff
+   collectTargetTypeApis =
+     lib: targetType:
+-    let
+-      hasApiFile = ...;
+-    in
+-    lib.pipe (builtins.readDir ./.) [
+-      ...
+-      (map (directoryName: import (./. + "/${directoryName}")))
++    lib.pipe (importApps lib) [
++      (map (app: app.value))
+       (builtins.filter (attrs: builtins.hasAttr targetType attrs))
+       (map (attrs: attrs.${targetType}))
+     ];
+```
+
+### 指摘理由
+
+- importApps の追加と、collectTargetTypeApis の乗せ換えは、目的の異なる二つの変更である。
+- 追加は、新しい定義を加えるだけで、既存のコードを変えない。
+- 乗せ換えは、既存の関数の中身を、新しい定義を使う形に変える。
+- レビュー前の変更は、二つを一つにまとめ、変更の前後で既存の関数が動き続ける形にしていた。
+- この事例では、途中の状態で動き続けることは要件になかった。
+- そのため、二つをまとめることは、要件にない後方互換を保つことにあたる。
+- レビュー後は、追加と乗せ換えを、別の変更にしている。
