@@ -10,7 +10,7 @@
     settings = {
       language = "japanese";
       axScreenReader = true;
-      outputStyle = "discussion";
+      outputStyle = "self-directed-implementation";
       autoMemoryEnabled = false;
       promptSuggestionEnabled = false;
       showTurnDuration = false;
