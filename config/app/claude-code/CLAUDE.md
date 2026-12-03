@@ -1,6 +1,15 @@
-# レビュー指摘を skill に反映する流れ
+# レビュー指摘を反映する流れ
 
-1. リポジトリのルートの telemetry で、テレメトリーからレビュー指摘を見つける。
+## 反映先の役割分担
+
+- rule には、基礎概念を置く。
+- skill には、具体的な注意点を置く。
+- サブエージェントには、成果物をどのように見ていくかという、レビューの具体的な方法を置く。
+- サブエージェントは、その方法の中で、rule と skill を使う。
+
+## 手順
+
+1. リポジトリのルートの telemetry で、レビュー指摘を見つける。
 2. 見つけたレビュー指摘を、doc/knowledge-samples に事例として記録する。
-3. 事例を、skills/cautions の skill に反映する。
-4. skill に反映した事例を、doc/archive/knowledge-samples に移す。
+3. 事例を、役割分担に沿って、rule、skill、サブエージェントに反映する。
+4. 反映した事例を、doc/archive/knowledge-samples に移す。
