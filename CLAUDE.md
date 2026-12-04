@@ -12,7 +12,7 @@
 - Claude Code の設定と Claude への指示は、config/app/claude-code にある。
   - 何がどこにあるかは、同じフォルダの CLAUDE.md にある。
 - telemetry では、Claude Code のテレメトリーを入れた DB にクエリを実行する。
-  - DB を調べた結果の記録は、telemetry/doc にある。
+  - DB を使った調査と振り返りの記録は、telemetry/doc にある。
 
 ## 検証
 
