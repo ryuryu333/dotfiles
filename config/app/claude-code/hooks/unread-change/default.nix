@@ -12,9 +12,10 @@ let
       executable = lib.getExe scriptPackage;
       markerDirectory = "/tmp/claude-code-unread-change";
     in
-      "${executable} ${markerDirectory}";
+    "${executable} ${markerDirectory}";
 in
 {
   markCommand = mkCommand "mark-unread-change";
   clearCommand = mkCommand "clear-unread-change";
+  blockStopCommand = mkCommand "block-stop-on-unread-change";
 }
