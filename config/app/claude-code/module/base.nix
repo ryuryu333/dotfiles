@@ -11,6 +11,7 @@
       language = "japanese";
       axScreenReader = true;
       outputStyle = "self-directed-implementation";
+      modelSettings.claude-opus-5-5.effortLevel = "high";
       autoMemoryEnabled = false;
       promptSuggestionEnabled = false;
       showTurnDuration = false;
