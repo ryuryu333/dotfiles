@@ -35,4 +35,14 @@ in
       ];
     }
   ];
+  Stop = [
+    {
+      hooks = [
+        {
+          type = "command";
+          command = unreadChange.blockStopCommand;
+        }
+      ];
+    }
+  ];
 }
