@@ -1,0 +1,20 @@
+@README.md
+
+# Claude の作業
+
+## フォルダ
+
+- config/app にフォルダを持つアプリの設定は、そのフォルダにある。
+- config/host と config/user は、config/app が集めた設定を、配布先ごとに取り込む。
+  - config/app にフォルダを持つアプリの設定を探すときは、config/host と config/user を見なくてよい。
+- config/host と config/user にも、設定を持たずにパッケージを入れるだけの記述がある。
+- config/host/winget は、config/app を取り込まず、Windows のパッケージを単独で定める。
+- Claude Code の設定と Claude への指示は、config/app/claude-code にある。
+  - 何がどこにあるかは、同じフォルダの CLAUDE.md にある。
+- telemetry では、Claude Code のテレメトリーを入れた DB にクエリを実行する。
+  - DB を調べた結果の記録は、telemetry/doc にある。
+
+## 検証
+
+- Nix のファイルを変えたら、task fmt で整形する。
+- task check は、サンドボックスの中では動かない。
