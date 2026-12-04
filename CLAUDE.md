@@ -13,6 +13,7 @@
   - 何がどこにあるかは、同じフォルダの CLAUDE.md にある。
 - telemetry では、Claude Code のテレメトリーを入れた DB にクエリを実行する。
   - DB を使った調査と振り返りの記録は、telemetry/doc にある。
+  - DB を調べるときの知見は、telemetry/doc/knowledge にある。
 
 ## 検証
 
