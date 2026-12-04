@@ -8,5 +8,6 @@
       grep -Fxv main |
       xargs git branch -d
     '';
+    reload = "nix-direnv-reload";
   };
 }
