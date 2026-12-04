@@ -1,6 +1,5 @@
 {
   home.shellAliases = {
-    # PR マージ後の定型操作
     gmain = ''
       git switch main &&
       git pull origin main &&
