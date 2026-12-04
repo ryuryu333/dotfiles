@@ -1,5 +1,6 @@
 {
   home.shellAliases = {
+    prmerge = "gh pr create --fill && gh pr merge --merge";
     gmain = ''
       git switch main &&
       git pull origin main &&
