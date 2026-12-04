@@ -125,7 +125,7 @@
               ];
               env.${claudeCode.mcpConfigVariable.name} = "${claudeCode.mcpConfigs.greptimedb-mcp-server}";
             };
-          default = self.devShells.${system}.telemetry;
+          default = self.devShells.${system}.config;
         };
 
         exports = (import ./config/app).flake-output pkgs;
