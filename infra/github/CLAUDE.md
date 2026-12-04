@@ -1,4 +1,4 @@
-ref dotfiles/config/host/winget/AGENTS.md
+ref dotfiles/config/host/winget/CLAUDE.md
 
 # 実装後のアクション
 
