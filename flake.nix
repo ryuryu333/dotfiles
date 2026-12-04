@@ -95,6 +95,7 @@
               ]))
               jq
               nixfmt
+              dotnet-sdk_10
             ];
           };
           infra = pkgs.mkShell {
