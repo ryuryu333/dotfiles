@@ -9,6 +9,9 @@ let
   mcpNames = builtins.attrNames mcp.serverConfigs;
 
   unusedTools = [
+    "RemoteTrigger"
+    "EnterPlanMode"
+    "AskUserQuestion"
     "NotebookEdit"
     "LSP"
     "Monitor"
@@ -60,9 +63,6 @@ in
       "Edit(**/.git/**)"
       "Read(**/.direnv/**)"
       "Read(**/.terraform/**)"
-      "RemoteTrigger"
-      "EnterPlanMode"
-      "AskUserQuestion"
     ]
     ++ unusedTools
     ++ vscodeExtensionTools;
