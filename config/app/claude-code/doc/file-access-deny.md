@@ -235,6 +235,39 @@ Bash、Monitor、PowerShell のコマンドと、そこから起動したプロ�
 
 経路ごとに、使えるようにするか、止めるかを決める。
 
+使えるようにする経路は、次のとおりである。
+
+- Read
+- Write
+- Edit
+- Bash
+- フックが動かすプログラム
+- ローカルの MCP サーバー
+
+managed settings の権限の拒否にツールの名前を書いて止める経路は、次のとおりである。
+
+- NotebookEdit
+- LSP
+- Artifact
+- EnterWorktree
+- ExitWorktree
+- Monitor
+- PowerShell
+- Grep
+- Glob
+
+managed settings で、strictKnownMarketplaces を空の一覧にし、syncClaudeAiPlugins を無効にして、プラグインを入れられなくすることで止める経路は、次のとおりである。
+
+- LSP サーバー
+- プラグインのモニター
+- mod
+
+ステータスラインのコマンドは、managed settings で、allowManagedHooksOnly を有効にし、statusLine を定めないことで止める。
+
+apiKeyHelper のコマンドは、Claude が書けない設定ファイルに、定めないことで止める。
+
+ユーザーが ! のプロンプトで打ったコマンドは、使わないが、止める設定がないため、止めない。
+
 ### 経路の大まかな制限
 
 使えるようにした経路に、守る対象によらずにかける制限を決める。
