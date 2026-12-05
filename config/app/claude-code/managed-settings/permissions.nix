@@ -7,6 +7,21 @@ let
 
   mcp = import ../mcp { inherit pkgs; };
   mcpNames = builtins.attrNames mcp.serverConfigs;
+
+  unusedTools = [
+    "NotebookEdit"
+    "LSP"
+    "Monitor"
+    "PowerShell"
+    "Grep"
+    "Glob"
+  ];
+
+  vscodeExtensionTools = [
+    "mcp__claude-vscode__getDiagnostics"
+    "mcp__ide__getDiagnostics"
+    "mcp__ide__executeCode"
+  ];
 in
 {
   allowManagedPermissionRulesOnly = true;
@@ -48,6 +63,8 @@ in
       "RemoteTrigger"
       "EnterPlanMode"
       "AskUserQuestion"
-    ];
+    ]
+    ++ unusedTools
+    ++ vscodeExtensionTools;
   };
 }
