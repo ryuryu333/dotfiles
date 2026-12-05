@@ -272,6 +272,18 @@ apiKeyHelper のコマンドは、Claude が書けない設定ファイルに、
 
 使えるようにした経路に、守る対象によらずにかける制限を決める。
 
+組み込みの経路と、Claude が決める経路には、ファイルに触れられる範囲を限る制限をかける。
+
+Read、Write、Edit は、managed settings で、blockReadsOutsideWorkingDirectories と blockWritesOutsideWorkingDirectories を有効にして、作業ディレクトリの中に限る。
+Bash は、managed settings で、sandbox.enabled と sandbox.failIfUnavailable を有効にし、sandbox.allowUnsandboxedCommands と sandbox.filesystem.disabled を無効にして、サンドボックスが読み書きを許す場所に限る。
+
+Claude 以外が決める経路には、動かすプログラムを、managed settings で定めたものに限る制限をかける。
+managed settings に定めるプログラムは、Nix のストアに置き、Claude が中身を変えられないようにする。
+
+フックが動かすプログラムは、managed settings で、allowManagedHooksOnly を有効にし、strictPluginOnlyCustomization に hooks を含めて、managed settings のフックに限る。
+
+ローカルの MCP サーバーは、managed settings で、allowManagedMcpServersOnly を有効にし、allowedMcpServers に起動のコマンドと引数を載せたものに限る。
+
 ### 個別のルール
 
 守る対象ごとに、どの設定にどのパターンを書くかを決める。
