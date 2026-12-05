@@ -32,6 +32,7 @@
 Read の拒否は、Read ツールを止める。
 同じパスへの Write と Edit も、新しいファイルを作ることを含めて止める。
 同じパスのファイルを Artifact で送ることも止める。
+Artifact が同じパスにファイルを保存することは止めない。
 Grep と Glob への Read の拒否の適用は、公式に best-effort とされている。
 
 Edit の拒否は、ファイルを書き換える組み込みのツールすべてを止める。
@@ -211,8 +212,9 @@ managed settings に Read の拒否を書くと、その場所の下では、リ
 
 ### 権限ルールで止める経路
 
-- Read、Grep、LSP、Artifact は、組み込みの経路で、ファイルの中身を読む。
+- Read、Grep、LSP は、組み込みの経路で、ファイルの中身を読む。
 - Glob は、組み込みの経路で、ファイルの名前を読む。
+- Artifact は、組み込みの経路で、ファイルを読み、作り、変える。
 - Write、EnterWorktree、ExitWorktree は、組み込みの経路で、ファイルを作り、変える。
 - Edit と NotebookEdit は、組み込みの経路で、ファイルを変える。
 
