@@ -276,6 +276,10 @@ apiKeyHelper のコマンドは、Claude が書けない設定ファイルに、
 
 Read、Write、Edit は、managed settings で、blockReadsOutsideWorkingDirectories と blockWritesOutsideWorkingDirectories を有効にして、作業ディレクトリの中に限る。
 Bash は、managed settings で、sandbox.enabled と sandbox.failIfUnavailable を有効にし、sandbox.allowUnsandboxedCommands と sandbox.filesystem.disabled を無効にして、サンドボックスが読み書きを許す場所に限る。
+Bash は、さらに、managed settings で、sandbox.enableWeakerNestedSandbox、sandbox.enableWeakerNetworkIsolation、sandbox.allowAppleEvents、sandbox.allowNestedUserNamespaces、sandbox.network.allowAllUnixSockets、sandbox.network.allowLocalBinding を無効にして、サンドボックスを弱めさせない。
+
+組み込みの経路には、さらに、Claude Code が権限のモードごとに扱いを決める保護されたパスへの書き込みを、どのモードでも止める制限をかける。
+Write と Edit は、managed settings で、disableBypassPermissionsMode と disableAutoMode を disable にし、denyInsteadOfPrompting を有効にして、そのパスに書かせない。
 
 Claude 以外が決める経路には、動かすプログラムを、managed settings で定めたものに限る制限をかける。
 managed settings に定めるプログラムは、Nix のストアに置き、Claude が中身を変えられないようにする。
