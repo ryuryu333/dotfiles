@@ -31,6 +31,7 @@
 
 Read の拒否は、Read ツールを止める。
 同じパスへの Write と Edit も、新しいファイルを作ることを含めて止める。
+同じパスのファイルを Artifact で送ることも止める。
 Grep と Glob への Read の拒否の適用は、公式に best-effort とされている。
 
 Edit の拒否は、ファイルを書き換える組み込みのツールすべてを止める。
@@ -75,6 +76,7 @@ Claude Code 自身が要るファイルは除く。
 Bash は止めない。
 
 blockWritesOutsideWorkingDirectories は、Write、Edit、NotebookEdit のツールで、作業ディレクトリの外への書き込みを止める。
+EnterWorktree と ExitWorktree のツールを、外すか、呼び出しを拒んで止める。
 Bash、MCP のツール、フックが動かすプログラムは止めない。
 
 追加の作業ディレクトリに加えた場所は、作業ディレクトリと同じ扱いになる。
@@ -209,9 +211,9 @@ managed settings に Read の拒否を書くと、その場所の下では、リ
 
 ### 権限ルールで止める経路
 
-- Read、Grep、LSP は、組み込みの経路で、ファイルの中身を読む。
+- Read、Grep、LSP、Artifact は、組み込みの経路で、ファイルの中身を読む。
 - Glob は、組み込みの経路で、ファイルの名前を読む。
-- Write は、組み込みの経路で、ファイルを作り、変える。
+- Write、EnterWorktree、ExitWorktree は、組み込みの経路で、ファイルを作り、変える。
 - Edit と NotebookEdit は、組み込みの経路で、ファイルを変える。
 
 ### サンドボックスで止める経路
@@ -222,7 +224,7 @@ Bash、Monitor、PowerShell のコマンドと、そこから起動したプロ�
 
 フックが動かすプログラム、ローカルの MCP サーバー、LSP サーバー、プラグインのモニター、ステータスラインと apiKeyHelper のコマンド、mod、ユーザーが ! のプロンプトで打ったコマンドは、Claude 以外が決める経路で、ファイルを読み、作り、変える。
 
-## 手段
+　## 手段
 
 目的ごとに、どの設定に、どの書式で書くかを書く。
 例は、読み取りの拒否で、ファイルとフォルダを指定するパターンの書式である。
