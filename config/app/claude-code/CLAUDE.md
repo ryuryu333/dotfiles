@@ -16,6 +16,7 @@
 
 - doc/considerations.md には、検討中の事項を置く。
 - doc/archive/considerations には、結論が出た検討事項を、一件ずつファイルにして置く。
+- doc/file-access-deny.md には、ファイルとフォルダへのアクセスを拒否する設定の方針を置く。
 - doc/knowledge-samples には、レビュー指摘の事例を置く。
 - doc/archive/knowledge-samples には、指示に反映した事例を置く。
 
