@@ -13,6 +13,9 @@
       model_reasoning_effort = "high";
       personality = "pragmatic";
       web_search = "live";
+      default_permissions = ":workspace";
+      approval_policy = "on-request";
+      approvals_reviewer = "auto_review";
       developer_instructions = builtins.readFile ../instructions.md;
     };
   };
