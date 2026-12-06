@@ -11,6 +11,7 @@
         filesystem = {
           ":root" = "deny";
           ":minimal" = "read";
+          "~/.vscode-server/extensions" = "read";
           ":slash_tmp" = "deny";
           ":tmpdir" = "deny";
           "/nix/store" = "deny";
