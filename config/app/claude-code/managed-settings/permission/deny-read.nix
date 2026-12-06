@@ -23,7 +23,12 @@ let
 
   systemScope = {
     patterns = ''
-      //etc/.ssh/**
+      //etc/ssh/**
+      //etc/ssl/private/**
+      //run/agenix/**
+      //run/agenix.d/**
+      //run/secrets/**
+      //run/secrets.d/**
     '';
   };
 
