@@ -6,7 +6,6 @@ let
     '';
 
     fileExtensions = ''
-      pem
       key
       p12
       pfx
