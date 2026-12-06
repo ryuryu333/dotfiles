@@ -1,3 +1,0 @@
-{
-  enableArtifact = false;
-}
