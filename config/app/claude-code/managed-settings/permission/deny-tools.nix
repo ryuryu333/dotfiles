@@ -10,6 +10,8 @@ let
     PowerShell
     Grep
     Glob
+    EnterWorktree
+    ExitWorktree
   '';
 
   vscodeExtensionToolNames = ''
