@@ -9,12 +9,6 @@
       permissions.local-dev = {
         extends = ":workspace";
         filesystem = {
-          ":root" = "deny";
-          ":minimal" = "read";
-          "~/.vscode-server/extensions" = "read";
-          ":slash_tmp" = "deny";
-          ":tmpdir" = "deny";
-          "/nix/store" = "deny";
           "/nix/var/nix/daemon-socket" = "deny";
 
           "~/.ssh" = "deny";
