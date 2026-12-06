@@ -248,13 +248,14 @@ managed settings の権限の拒否にツールの名前を書いて止める経
 
 - NotebookEdit
 - LSP
-- Artifact
 - EnterWorktree
 - ExitWorktree
 - Monitor
 - PowerShell
 - Grep
 - Glob
+
+Artifact は、権限の拒否ではなく、Artifact を止める専用の設定である enableArtifact を、managed settings で無効にして止める。
 
 managed settings で、strictKnownMarketplaces を空の一覧にし、syncClaudeAiPlugins を無効にして、プラグインを入れられなくすることで止める経路は、次のとおりである。
 
