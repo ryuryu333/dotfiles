@@ -7,7 +7,7 @@
 - user のスコープの設定と、出力スタイル、skill、rule は、module の下のファイルが home-manager で配る。
 - managed settings は、managed-settings の下で定める。
   - 権限、サンドボックス、フック、MCP の許可は、managed settings に入る。
-  - フックの中身は hooks、WebFetch で取得してよいドメインは webfetch-allowed-domain-list.txt に置く。
+  - フックの中身は hooks に置く。
 - module/managed-settings.nix が、managed settings を配る。
 - MCP サーバーの定義は、mcp の下に置く。
   - セッションに MCP を渡すのは、リポジトリのルートの flake.nix が定める devshell である。
