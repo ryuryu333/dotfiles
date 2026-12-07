@@ -431,7 +431,9 @@ Claude が呼ぶツールは、mcp__claude-vscode__getDiagnostics、mcp__ide__ge
 これらは、managed settings の権限の拒否に、ツールの名前を書いて止める。
 
 拡張機能が user の操作を待たずに行うものは、選んだテキストを Claude に渡すこと、開いているファイルのパスを Claude に渡すこと、Read、Edit、Write の前に未保存のファイルを保存することである。
-選んだテキストと開いているファイルのパスを渡すことは、拡張機能の設定の attachSelection と attachOpenFile を無効にして止める。
+選んだテキストと開いているファイルのパスを渡すことは、VS Code のユーザーの設定で、拡張機能の設定の attachSelection と attachOpenFile を無効にして止める。
+拡張機能の設定は、Claude Code ではなく VS Code に属する。
+VS Code のユーザーの設定は、WSL につないだウィンドウの拡張機能にも効く。
 未保存のファイルを保存することは、止めない。
 
 拡張機能が user の操作を受けて行うものは、設定では止めない。
