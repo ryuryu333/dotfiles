@@ -83,7 +83,7 @@
       in
       {
         devShells = {
-         config = pkgs.mkShell {
+          config = pkgs.mkShell {
             packages = with pkgs; [
               go-task
               nickel
@@ -95,6 +95,7 @@
               ]))
               jq
               nixfmt
+              dotnet-sdk_10
             ];
           };
           infra = pkgs.mkShell {
@@ -120,10 +121,11 @@
                 bash
                 curl
                 jq
+                nixfmt
               ];
               env.${claudeCode.mcpConfigVariable.name} = "${claudeCode.mcpConfigs.greptimedb-mcp-server}";
             };
-          default = self.devShells.${system}.telemetry;
+          default = self.devShells.${system}.config;
         };
 
         exports = (import ./config/app).flake-output pkgs;

@@ -1,3 +1,0 @@
-{
-  disableRemoteControl = true;
-}

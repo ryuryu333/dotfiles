@@ -1,58 +1,23 @@
 # dotfiles
-各種設定を宣言管理するリポジトリです。
 
-- システム環境/ユーザー環境管理
-  - Windows11
-  - WSL2 Ubuntu 22.04 LTS
-  - MacBookProM1
-- インフラ管理
-  - GitHub
-  - GCP
+マシン設定、ユーザー環境、Claude Code の設定、GCP などを、宣言的に管理するリポジトリである。
 
-# 利用ツール
+## 構成
 
-- Nix: 各ツールの依存管理、統合、編集環境の管理など
-  - nix-darwin: システム環境管理（MacOS）
-  - system-manager: システム環境管理（WSL）
-  - home-manager: ユーザー環境管理
-- WinGet Configration v3
-- WinGet Configuration v3: システム/ユーザー環境管理（Windows）
-- Terraform: GCP の管理
-- gh infra: GitHub の管理
-- Nickel: WinGet 設定や gh infra 用 YAML の生成
+- config: マシンの状態
+  - host: WSL、macOS、Windows のシステム環境
+  - user: ユーザー環境
+  - app: アプリごとの設定
 
-# ディレクトリ構成
+- infra: GitHub と GCP の状態
 
-- config
-  - host: OS・マシンごとのシステム設定
-    - nix-darwin: macOS
-    - system-manager: WSL
-    - winget: Windows
-  - user: home-manager によるユーザー環境設定
-  - app: 各アプリケーションの設定
-- infra
-  - github: GitHub のリポジトリ設定
-  - gcp: GCP のプロジェクト設定
+- telemetry: Claude Code のテレメトリーを扱う作業場所
 
-# 前提
-- Nix インストール済み
-  - [NixOS/nix-installer](https://github.com/NixOS/nix-installer) 利用を想定
+## 手動操作が必要なこと
 
-# 運用
-詳細は task ファイル参照。
+Nix をインストールする。
+インストーラは、[NixOS/nix-installer](https://github.com/NixOS/nix-installer) を前提とする。
+環境の適用と更新は、`task` コマンドで行う。
+macOS では、初回の環境の適用のみ、専用のタスクを用いる。
 
-```
-task -l
-```
-
-- 環境適用
-
-```
-task
-```
-
-- 更新
-
-```
-task update
-```
+Claude Code のテレメトリーのデータベースは、初回のみ作成する。

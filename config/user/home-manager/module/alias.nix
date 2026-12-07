@@ -1,6 +1,6 @@
 {
   home.shellAliases = {
-    # PR マージ後の定型操作
+    prmerge = "gh pr create --fill && gh pr merge --merge";
     gmain = ''
       git switch main &&
       git pull origin main &&
@@ -8,5 +8,6 @@
       grep -Fxv main |
       xargs git branch -d
     '';
+    reload = "nix-direnv-reload";
   };
 }

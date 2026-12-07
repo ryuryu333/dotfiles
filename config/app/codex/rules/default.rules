@@ -1,0 +1,42 @@
+prefix_rule(
+    pattern = [[
+        "nix",
+        "nix-build",
+        "nix-channel",
+        "nix-collect-garbage",
+        "nix-copy-closure",
+        "nix-daemon",
+        "nix-env",
+        "nix-hash",
+        "nix-instantiate",
+        "nix-prefetch-url",
+        "nix-shell",
+        "nix-store",
+    ]],
+    decision = "forbidden",
+)
+
+prefix_rule(
+    pattern = ["git", [
+        "add",
+        "am",
+        "checkout",
+        "cherry-pick",
+        "clean",
+        "commit",
+        "fetch",
+        "merge",
+        "mv",
+        "pull",
+        "push",
+        "rebase",
+        "reset",
+        "restore",
+        "revert",
+        "rm",
+        "switch",
+        "update-index",
+        "update-ref",
+    ]],
+    decision = "forbidden",
+)
