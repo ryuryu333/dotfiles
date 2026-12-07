@@ -1,0 +1,12 @@
+version: '3'
+
+tasks:
+  lock:
+    desc: Create npm lock file
+    cmd: nix develop ..#node -c npm install --package-lock-only
+
+  update:
+    desc: Update npm packages and lock file
+    cmds:
+      - nix develop ..#node -c ncu -u
+      - task: lock
