@@ -48,4 +48,6 @@
     "editor.accessibilitySupport": "on",
     "workbench.statusBar.visible": false,
     "editor.inlineSuggest.enabled": false,
+    "claudeCode.attachOpenFile": false,
+    "claudeCode.attachSelection": false,
 }
