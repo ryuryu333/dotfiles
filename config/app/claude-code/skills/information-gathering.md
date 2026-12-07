@@ -7,14 +7,14 @@ description: ネットから情報を集めるときに使用し、使う道具�
 
 ## 道具
 
-- ネットの情報は、WebFetch で取得する。
+ネットの情報は、WebFetch で取得する。
 
 ## 取得先
 
-- WebFetch で取得できるドメインは、許可リストに載ったものに限られる。
-- 許可リストには、github.com と raw.githubusercontent.com が載っている。
-- 情報が GitHub にあるときは、GitHub から取得する。
+WebFetch で取得できるドメインは、許可リストに載ったものに限られる。
+許可リストには、github.com と raw.githubusercontent.com が載っている。
+情報が GitHub にあるときは、GitHub から取得する。
 
 ## 許可されていない取得先
 
-- 情報が GitHub になく、許可リストにないドメインにしかないときは、そのドメインを許可リストに加えるよう、user に求める。
+情報が GitHub になく、許可リストにないドメインにしかないときは、そのドメインを許可リストに加えるよう、user に求める。
