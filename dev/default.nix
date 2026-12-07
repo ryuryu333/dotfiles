@@ -17,6 +17,10 @@ let
     nls
     dotnet-sdk_10
   ];
+  npmProject = {
+    nodejs = pkgs.nodejs_26;
+    npmRoot = ./.;
+  };
 in
 {
   config = pkgs.mkShell {
@@ -50,5 +54,11 @@ in
         ]);
       env.${claudeCode.mcpConfigVariable.name} = "${claudeCode.mcpConfigs.greptimedb-mcp-server}";
     };
+  node = pkgs.mkShell {
+    packages = with pkgs; [
+      npmProject.nodejs
+      npm-check-updates
+    ];
+  };
   default = self.devShells.${system}.config;
 }
