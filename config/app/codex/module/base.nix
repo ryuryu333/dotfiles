@@ -10,7 +10,6 @@
     settings = {
       model = "gpt-6.2-sol";
       model_reasoning_effort = "high";
-      personality = "pragmatic";
       web_search = "live";
       developer_instructions = builtins.readFile ../instructions.md;
     };
