@@ -16,11 +16,13 @@ let
     nickel
     nls
     dotnet-sdk_10
+    importNpmLock.hooks.linkNodeModulesHook
   ];
   npmProject = {
     nodejs = pkgs.nodejs_26;
     npmRoot = ./.;
   };
+  npmDeps = pkgs.importNpmLock.buildNodeModules npmProject;
 in
 {
   config = pkgs.mkShell {
@@ -29,6 +31,7 @@ in
       ++ (with pkgs; [
         gawk
       ]);
+    inherit npmDeps;
   };
   infra = pkgs.mkShell {
     packages =
@@ -38,6 +41,7 @@ in
         google-cloud-sdk
         gh
       ]);
+    inherit npmDeps;
     shellHook = ''
       export NICKEL_IMPORT_PATH="$PWD/infra/github"
     '';
@@ -53,6 +57,7 @@ in
           curl
         ]);
       env.${claudeCode.mcpConfigVariable.name} = "${claudeCode.mcpConfigs.greptimedb-mcp-server}";
+      inherit npmDeps;
     };
   node = pkgs.mkShell {
     packages = with pkgs; [
