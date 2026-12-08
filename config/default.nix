@@ -14,6 +14,12 @@ let
     homeManager = ./user/home-manager;
   };
   pc = import ./pc.nix;
+  appArgs = {
+    inherit llm-agents email;
+    wsl = {
+      inherit (pc.wsl) dotfilesAbsolutePath;
+    };
+  };
 in
 {
   systemConfigs = {
