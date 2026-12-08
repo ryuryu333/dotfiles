@@ -8,6 +8,9 @@ let
     go-task
     treefmt
     nixfmt
+    statix
+    deadnix
+    nixf-diagnose
     bash
     jq
     (bats.withLibraries (p: [
