@@ -44,11 +44,6 @@ tasks:
     desc: Run all check
     cmd: nix flake check --all-systems
 
-  fmt:
-    desc: Format nix files
-    cmds:
-      - cmd: git ls-files -z '*.nix' | xargs -0 nixfmt
-
   verify:
     desc: Format and lint files
     cmd: treefmt --config-file dev/config/treefmt/.treefmt.toml
