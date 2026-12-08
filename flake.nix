@@ -59,7 +59,6 @@
       };
     in
     {
-      # WSL/Mac の環境構築用
       inherit (machineConfigOutputs)
         systemConfigs
         darwinConfigurations
@@ -72,7 +71,6 @@
         inherit (nixpkgs) lib;
       };
     }
-    # terraform の編集・実行用の環境など
     // flake-utils.lib.eachSystem supportSystems (
       system:
       let
