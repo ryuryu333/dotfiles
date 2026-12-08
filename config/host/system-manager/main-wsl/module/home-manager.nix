@@ -1,7 +1,7 @@
 {
   user,
   home,
-  dotfiles,
+  dotfilesAbsolutePath,
   modulePaths,
   nix-versions,
   llm-agents,
@@ -20,7 +20,7 @@
         email
         user
         home
-        dotfiles
+        dotfilesAbsolutePath
         ;
     };
     users.${user} = {

@@ -5,7 +5,7 @@
     user = "ryu";
     hostname = "main";
     home = "/home/ryu";
-    dotfiles = "/home/ryu/dev/dotfiles";
+    dotfilesAbsolutePath = "/home/ryu/dev/dotfiles";
   };
   # MacBook Pro M1
   mac = {

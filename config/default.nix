@@ -24,7 +24,7 @@ in
           user
           hostPlatform
           home
-          dotfiles
+          dotfilesAbsolutePath
           ;
         inherit
           modulePaths
