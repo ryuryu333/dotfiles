@@ -1,7 +1,7 @@
 {
   user,
   appConfigPath,
-  homeManagerConfigPath,
+  homeManagerModules,
   nix-versions,
   appArgs,
   ...
@@ -17,11 +17,6 @@
         appArgs
         ;
     };
-    users.${user} = {
-      imports = [
-        homeManagerConfigPath
-        (homeManagerConfigPath + /wsl)
-      ];
-    };
+    users.${user}.imports = homeManagerModules;
   };
 }

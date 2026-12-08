@@ -10,7 +10,6 @@
 }:
 let
   appConfigPath = ./app;
-  homeManagerConfigPath = ./user/home-manager;
   pc = import ./pc.nix;
   appArgs = {
     inherit llm-agents email;
@@ -30,10 +29,13 @@ in
           ;
         inherit
           appConfigPath
-          homeManagerConfigPath
           nix-versions
           appArgs
           ;
+        homeManagerModules = [
+          ./user/home-manager
+          ./user/home-manager/wsl
+        ];
       };
       modules = [
         ./host/system-manager/main-wsl
@@ -48,11 +50,14 @@ in
         inherit
           self
           appConfigPath
-          homeManagerConfigPath
           nix-versions
           appArgs
           ;
         inherit (pc.mac) user hostPlatform home;
+        homeManagerModules = [
+          ./user/home-manager
+          ./user/home-manager/mac
+        ];
       };
       modules = [
         ./host/nix-darwin/main-mac
