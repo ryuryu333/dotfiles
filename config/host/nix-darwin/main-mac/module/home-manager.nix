@@ -1,6 +1,5 @@
 {
   user,
-  home,
   modulePaths,
   nix-versions,
   appArgs,
@@ -14,8 +13,6 @@
       inherit
         modulePaths
         nix-versions
-        user
-        home
         appArgs
         ;
     };

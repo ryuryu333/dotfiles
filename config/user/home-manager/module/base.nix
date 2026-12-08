@@ -1,9 +1,4 @@
-{
-  user,
-  home,
-  lib,
-  ...
-}:
+{ lib, ... }:
 {
   programs.home-manager.enable = true;
   news.display = "silent";
@@ -13,8 +8,6 @@
     activation.configureBackups = lib.hm.dag.entryBefore [
       "checkLinkTargets"
     ] "export HOME_MANAGER_BACKUP_EXT=backup";
-    username = user;
-    homeDirectory = home;
   };
 
   xdg.enable = true;
