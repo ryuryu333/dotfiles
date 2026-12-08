@@ -14,13 +14,13 @@ let
     appConfig = ./app;
     homeManager = ./user/home-manager;
   };
-  my_pc = import ./pc.nix;
+  pc = import ./pc.nix;
 in
 {
   systemConfigs = {
     main_wsl = system-manager.lib.makeSystemConfig {
       specialArgs = {
-        inherit (my_pc.wsl)
+        inherit (pc.wsl)
           user
           hostPlatform
           home
@@ -41,7 +41,7 @@ in
   };
 
   darwinConfigurations = {
-    "${my_pc.mac.hostname}" = nix-darwin.lib.darwinSystem {
+    "${pc.mac.hostname}" = nix-darwin.lib.darwinSystem {
       specialArgs = {
         inherit
           self
@@ -50,7 +50,7 @@ in
           llm-agents
           email
           ;
-        inherit (my_pc.mac) user hostPlatform home;
+        inherit (pc.mac) user hostPlatform home;
       };
       modules = [
         ./host/nix-darwin/main-mac
@@ -62,7 +62,7 @@ in
 
   checks = {
     x86_64-linux.wsl = self.systemConfigs.main_wsl;
-    aarch64-darwin.mac = self.darwinConfigurations.${my_pc.mac.hostname}.system;
+    aarch64-darwin.mac = self.darwinConfigurations.${pc.mac.hostname}.system;
   };
 
   apps = {
