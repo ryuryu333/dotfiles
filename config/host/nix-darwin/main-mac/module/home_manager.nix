@@ -7,21 +7,23 @@
   ...
 }:
 {
-  home-manager.useGlobalPkgs = true;
-  home-manager.useUserPackages = true;
-  home-manager.extraSpecialArgs = {
-    inherit
-      modulePaths
-      nix-versions
-      llm-agents
-      user
-      home
-      ;
-  };
-  home-manager.users.${user} = {
-    imports = [
-      modulePaths.homeManager
-      (modulePaths.homeManager + /mac)
-    ];
+  home-manager = {
+    useGlobalPkgs = true;
+    useUserPackages = true;
+    extraSpecialArgs = {
+      inherit
+        modulePaths
+        nix-versions
+        llm-agents
+        user
+        home
+        ;
+    };
+    users.${user} = {
+      imports = [
+        modulePaths.homeManager
+        (modulePaths.homeManager + /mac)
+      ];
+    };
   };
 }
