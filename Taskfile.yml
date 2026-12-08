@@ -49,6 +49,10 @@ tasks:
     cmds:
       - cmd: git ls-files -z '*.nix' | xargs -0 nixfmt
 
+  verify:
+    desc: Format and lint files
+    cmd: treefmt --config-file dev/config/treefmt/.treefmt.toml
+
   first_switch:
     desc: First time setup for home-manager and nix-darwin (only macOS)
     platforms: [linux/amd64, darwin/arm64]
