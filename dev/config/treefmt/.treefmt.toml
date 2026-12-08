@@ -1,0 +1,26 @@
+walk = "git"
+
+[formatter.nixfmt]
+command = "nixfmt"
+options = ["--"]
+includes = ["*.nix"]
+priority = 0
+
+[formatter.statix]
+command = "statix"
+options = ["check", "--"]
+includes = ["*.nix"]
+no-positional-arg-support = true
+priority = 1
+
+[formatter.deadnix]
+command = "deadnix"
+options = ["--fail", "--"]
+includes = ["*.nix"]
+priority = 2
+
+[formatter.nixf-diagnose]
+command = "nixf-diagnose"
+options = ["--"]
+includes = ["*.nix"]
+priority = 3
