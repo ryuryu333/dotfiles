@@ -6,6 +6,7 @@
   nix-versions,
   llm-agents,
   email,
+  appArgs,
   ...
 }:
 {
@@ -21,6 +22,7 @@
         user
         home
         dotfilesAbsolutePath
+        appArgs
         ;
     };
     users.${user} = {

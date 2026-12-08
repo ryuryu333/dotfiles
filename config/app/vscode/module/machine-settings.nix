@@ -1,5 +1,10 @@
-{ config, dotfilesAbsolutePath, ... }:
+{
+  config,
+  dotfilesAbsolutePath,
+  appArgs,
+  ...
+}:
 {
   home.file.".vscode-server/data/Machine/settings.json".source =
-    config.lib.file.mkOutOfStoreSymlink "${dotfilesAbsolutePath}/config/app/vscode/wsl/credentials/settings.json";
+    config.lib.file.mkOutOfStoreSymlink "${appArgs.wsl.dotfilesAbsolutePath}/config/app/vscode/wsl/credentials/settings.json";
 }

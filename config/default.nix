@@ -36,6 +36,7 @@ in
           nix-versions
           llm-agents
           email
+          appArgs
           ;
       };
       modules = [
@@ -54,6 +55,7 @@ in
           nix-versions
           llm-agents
           email
+          appArgs
           ;
         inherit (pc.mac) user hostPlatform home;
       };

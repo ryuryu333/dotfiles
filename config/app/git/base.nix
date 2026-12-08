@@ -1,11 +1,11 @@
-{ email, ... }:
+{ email, appArgs, ... }:
 {
   programs.git = {
     enable = true;
     settings = {
       user = {
         name = "ryuryu333";
-        inherit email;
+        inherit (appArgs) email;
       };
       core.editor = "code --wait";
       init.defaultBranch = "main";

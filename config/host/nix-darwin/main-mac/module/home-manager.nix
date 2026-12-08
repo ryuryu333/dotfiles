@@ -5,6 +5,7 @@
   nix-versions,
   llm-agents,
   email,
+  appArgs,
   ...
 }:
 {
@@ -19,6 +20,7 @@
         email
         user
         home
+        appArgs
         ;
     };
     users.${user} = {
