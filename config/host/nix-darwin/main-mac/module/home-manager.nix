@@ -4,6 +4,7 @@
   modulePaths,
   nix-versions,
   llm-agents,
+  email,
   ...
 }:
 {
@@ -15,6 +16,7 @@
         modulePaths
         nix-versions
         llm-agents
+        email
         user
         home
         ;

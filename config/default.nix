@@ -7,13 +7,12 @@
   nix-homebrew,
   nix-versions,
   llm-agents,
-  module,
+  email,
 }:
 let
   modulePaths = {
     appConfig = ./app;
     homeManager = ./user/home-manager;
-    gitEmail = module;
   };
   my_pc = {
     # Main desktop PC, Windows 11, WSL (Ubuntu 22.04.5 LTS)
@@ -43,7 +42,12 @@ in
           home
           dotfiles
           ;
-        inherit modulePaths nix-versions llm-agents;
+        inherit
+          modulePaths
+          nix-versions
+          llm-agents
+          email
+          ;
       };
       modules = [
         ./host/system-manager/main-wsl
@@ -61,6 +65,7 @@ in
           modulePaths
           nix-versions
           llm-agents
+          email
           ;
         inherit (my_pc.mac) user hostPlatform home;
       };

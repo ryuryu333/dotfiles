@@ -56,7 +56,7 @@
           nix-versions
           llm-agents
           ;
-        module = dotfiles-private.homeManagerModules.git-email;
+        email = dotfiles-private.profile.email;
       };
     in
     {
