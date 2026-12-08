@@ -17,6 +17,9 @@ let
       inherit (pc.wsl) dotfilesAbsolutePath;
     };
   };
+  homeManagerArgs = {
+    inherit appArgs appConfigPath nix-versions;
+  };
 in
 {
   systemConfigs = {
@@ -27,11 +30,7 @@ in
           hostPlatform
           home
           ;
-        inherit
-          appConfigPath
-          nix-versions
-          appArgs
-          ;
+        inherit appConfigPath homeManagerArgs;
         homeManagerModules = [
           ./user/home-manager
           ./user/home-manager/wsl
@@ -50,8 +49,7 @@ in
         inherit
           self
           appConfigPath
-          nix-versions
-          appArgs
+          homeManagerArgs
           ;
         inherit (pc.mac) user hostPlatform home;
         homeManagerModules = [

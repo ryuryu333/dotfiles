@@ -1,22 +1,14 @@
 {
   user,
-  appConfigPath,
   homeManagerModules,
-  nix-versions,
-  appArgs,
+  homeManagerArgs,
   ...
 }:
 {
   home-manager = {
     useGlobalPkgs = true;
     useUserPackages = true;
-    extraSpecialArgs = {
-      inherit
-        appConfigPath
-        nix-versions
-        appArgs
-        ;
-    };
+    extraSpecialArgs = homeManagerArgs;
     users.${user}.imports = homeManagerModules;
   };
 }
