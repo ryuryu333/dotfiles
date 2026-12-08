@@ -1,12 +1,4 @@
 {
-  config,
-  pkgs,
-  nix-versions,
-  user,
-  home,
-  ...
-}:
-{
   imports = [
     ./module/alias.nix
     ./module/base.nix
