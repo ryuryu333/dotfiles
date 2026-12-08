@@ -44,6 +44,7 @@ in
     inherit npmDeps;
     shellHook = ''
       export NICKEL_IMPORT_PATH="$PWD/infra/github"
+      linkNodeModulesHook
     '';
   };
   telemetry =
