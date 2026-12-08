@@ -6,6 +6,7 @@
 let
   commonTools = with pkgs; [
     go-task
+    treefmt
     nixfmt
     bash
     jq
