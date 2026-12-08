@@ -48,7 +48,6 @@
       machineConfigOutputs = import ./config {
         inherit
           self
-          nixpkgs
           home-manager
           system-manager
           nix-darwin
@@ -65,8 +64,9 @@
         systemConfigs
         darwinConfigurations
         checks
-        apps
         ;
+
+      apps = import ./dev/app.nix { inherit nixpkgs system-manager; };
     }
     # terraform の編集・実行用の環境など
     // flake-utils.lib.eachSystem supportSystems (
