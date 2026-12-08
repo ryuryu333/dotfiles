@@ -9,10 +9,8 @@
   email,
 }:
 let
-  modulePaths = {
-    appConfig = ./app;
-    homeManager = ./user/home-manager;
-  };
+  appConfigPath = ./app;
+  homeManagerConfigPath = ./user/home-manager;
   pc = import ./pc.nix;
   appArgs = {
     inherit llm-agents email;
@@ -31,7 +29,8 @@ in
           home
           ;
         inherit
-          modulePaths
+          appConfigPath
+          homeManagerConfigPath
           nix-versions
           appArgs
           ;
@@ -48,7 +47,8 @@ in
       specialArgs = {
         inherit
           self
-          modulePaths
+          appConfigPath
+          homeManagerConfigPath
           nix-versions
           appArgs
           ;

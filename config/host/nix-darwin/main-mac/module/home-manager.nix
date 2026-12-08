@@ -1,6 +1,7 @@
 {
   user,
-  modulePaths,
+  appConfigPath,
+  homeManagerConfigPath,
   nix-versions,
   appArgs,
   ...
@@ -11,15 +12,15 @@
     useUserPackages = true;
     extraSpecialArgs = {
       inherit
-        modulePaths
+        appConfigPath
         nix-versions
         appArgs
         ;
     };
     users.${user} = {
       imports = [
-        modulePaths.homeManager
-        (modulePaths.homeManager + /mac)
+        homeManagerConfigPath
+        (homeManagerConfigPath + /mac)
       ];
     };
   };
