@@ -29,13 +29,10 @@ in
           user
           hostPlatform
           home
-          dotfilesAbsolutePath
           ;
         inherit
           modulePaths
           nix-versions
-          llm-agents
-          email
           appArgs
           ;
       };
@@ -53,8 +50,6 @@ in
           self
           modulePaths
           nix-versions
-          llm-agents
-          email
           appArgs
           ;
         inherit (pc.mac) user hostPlatform home;

@@ -1,4 +1,4 @@
-{ email, appArgs, ... }:
+{ appArgs, ... }:
 {
   programs.git = {
     enable = true;

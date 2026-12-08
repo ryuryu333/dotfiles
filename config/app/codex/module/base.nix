@@ -1,6 +1,5 @@
 {
   pkgs,
-  llm-agents,
   appArgs,
   ...
 }:

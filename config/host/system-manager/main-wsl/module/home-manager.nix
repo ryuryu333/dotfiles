@@ -1,11 +1,8 @@
 {
   user,
   home,
-  dotfilesAbsolutePath,
   modulePaths,
   nix-versions,
-  llm-agents,
-  email,
   appArgs,
   ...
 }:
@@ -17,11 +14,8 @@
       inherit
         modulePaths
         nix-versions
-        llm-agents
-        email
         user
         home
-        dotfilesAbsolutePath
         appArgs
         ;
     };

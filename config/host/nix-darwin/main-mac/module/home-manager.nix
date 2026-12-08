@@ -3,8 +3,6 @@
   home,
   modulePaths,
   nix-versions,
-  llm-agents,
-  email,
   appArgs,
   ...
 }:
@@ -16,8 +14,6 @@
       inherit
         modulePaths
         nix-versions
-        llm-agents
-        email
         user
         home
         appArgs
