@@ -2,7 +2,6 @@
   self,
   user,
   home,
-  hostPlatform,
   ...
 }:
 {
