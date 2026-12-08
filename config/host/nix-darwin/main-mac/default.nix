@@ -1,10 +1,4 @@
 {
-  self,
-  user,
-  hostPlatform,
-  ...
-}:
-{
   imports = [
     ./module/base.nix
     ./module/nixpkgs.nix
