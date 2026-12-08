@@ -63,10 +63,14 @@
       inherit (machineConfigOutputs)
         systemConfigs
         darwinConfigurations
-        checks
         ;
 
       apps = import ./dev/app.nix { inherit nixpkgs system-manager; };
+
+      checks = import ./dev/check.nix {
+        inherit self;
+        inherit (nixpkgs) lib;
+      };
     }
     # terraform の編集・実行用の環境など
     // flake-utils.lib.eachSystem supportSystems (
