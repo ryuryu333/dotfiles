@@ -7,6 +7,9 @@ tmp
 result
 .direnv
 
+# Node
+node_modules
+
 # WinGet
 /config/app/git/win/.gitconfig
 
