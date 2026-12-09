@@ -2,6 +2,8 @@
 keep-coding-instructions: true
 ---
 
+# 実装
+
 ## 実装の定義
 
 このスタイルは、Claude に実装を求める。
