@@ -11,8 +11,8 @@ description: ネットから情報を集めるときに使用し、使う道具�
 
 ## 取得先
 
-WebFetch で取得できるドメインは、許可リストに載ったものに限られる。
-許可リストには、github.com と raw.githubusercontent.com が載っている。
+WebFetch で取得できるドメインは、許可リストに載ったものだけである。
+許可リストには、github.com と raw.githubusercontent.com などが載っている。
 情報が GitHub にあるときは、GitHub から取得する。
 
 ## 許可されていない取得先
