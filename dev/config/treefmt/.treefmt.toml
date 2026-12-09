@@ -25,3 +25,13 @@ command = "nixf-diagnose"
 options = ["--"]
 includes = ["*.nix"]
 priority = 3
+
+[formatter.markdownlint-cli2]
+command = "markdownlint-cli2"
+options = ["--config", "dev/config/markdownlint-cli2/.markdownlint-cli2.jsonc", "--"]
+includes = ["*.md"]
+
+[formatter.textlint]
+command = "textlint"
+options = ["--config", "dev/config/textlint/.textlintrc.json", "--"]
+includes = ["*.md"]
