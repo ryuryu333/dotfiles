@@ -64,7 +64,7 @@
         darwinConfigurations
         ;
 
-      apps = import ./dev/app.nix { inherit nixpkgs system-manager; };
+      apps = import ./dev/app.nix { inherit nixpkgs system-manager nix-darwin; };
 
       checks = import ./dev/check.nix {
         inherit self;
