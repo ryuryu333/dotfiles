@@ -14,6 +14,9 @@
 
   aarch64-darwin.darwin-rebuild = {
     type = "app";
-    program = nixpkgs.lib.getExe' nix-darwin.packages.aarch64-darwin.darwin-rebuild "darwin-rebuild";
+    program = nixpkgs.lib.pipe nix-darwin [
+      (attrs: attrs.packages.aarch64-darwin.darwin-rebuild)
+      (package: nixpkgs.lib.getExe' package "darwin-rebuild")
+    ];
   };
 }
