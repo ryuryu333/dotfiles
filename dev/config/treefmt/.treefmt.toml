@@ -9,7 +9,7 @@ priority = 0
 
 [formatter.statix]
 command = "statix"
-options = ["check", "--"]
+options = ["check", "--config", "/dev/null", "--"]
 includes = ["*.nix"]
 no-positional-arg-support = true
 priority = 1
