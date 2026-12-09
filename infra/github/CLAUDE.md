@@ -1,3 +1,3 @@
 # 実装後のアクション
 
-- fmt、build、validate、plan は許可無しで実行してもよい。
+fmt、build、validate、plan は許可無しで実行してもよい。
