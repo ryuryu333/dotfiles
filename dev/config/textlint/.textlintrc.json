@@ -1,5 +1,6 @@
 {
   "rules": {
+    "one-sentence-per-line": true,
     "preset-ja-spacing": {
       "ja-space-between-half-and-full-width": {
         "space": "always"
