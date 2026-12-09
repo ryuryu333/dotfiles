@@ -13,7 +13,7 @@ description: rule、output style、skill など、エージェントへの指示
 
 - rule: すべてのプロジェクトのすべての場面
 - skill: 限られた場面
-- プロジェクトのルートの CLAUDE.md: 一つのプロジェクトのすべての場面
-- フォルダの CLAUDE.md: 一つのフォルダに閉じた作業
+- プロジェクトのルートの CLAUDE.md: 1 つのプロジェクトのすべての場面
+- フォルダの CLAUDE.md: 1 つのフォルダに閉じた作業
 
 output style には、user が明示的に求めたときだけ書く。
