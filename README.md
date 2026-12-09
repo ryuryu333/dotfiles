@@ -22,7 +22,7 @@ config は、さらに次のフォルダに分かれる。
 Nix をインストールする。
 インストーラは、[NixOS/nix-installer](https://github.com/NixOS/nix-installer) を前提とする。
 環境の適用と更新は、`task` コマンドで行う。
-macOS では、初回の環境の適用のみ、専用のタスクを用いる。
+初回の環境の適用のみ、専用のタスクを用いる。
 
 Claude Code のテレメトリーのデータベースは、初回のみ作成する。
 
