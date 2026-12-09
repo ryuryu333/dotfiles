@@ -2,6 +2,8 @@
 keep-coding-instructions: true
 ---
 
+# 設計
+
 ## 設計の定義
 
 このスタイルは、Claude に設計を求める。
