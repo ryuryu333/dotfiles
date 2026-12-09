@@ -4,15 +4,13 @@
   nix-darwin,
 }:
 {
-  x86_64-linux.system-manager =
-    let
-      sm_pkg = system-manager.packages.x86_64-linux.default;
-      sm_bin = nixpkgs.lib.getExe' sm_pkg "system-manager";
-    in
-    {
-      type = "app";
-      program = sm_bin;
-    };
+  x86_64-linux.system-manager = {
+    type = "app";
+    program = nixpkgs.lib.pipe system-manager [
+      (attrs: attrs.packages.x86_64-linux.default)
+      (package: nixpkgs.lib.getExe' package "system-manager")
+    ];
+  };
 
   aarch64-darwin.darwin-rebuild = {
     type = "app";
