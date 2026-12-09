@@ -59,7 +59,7 @@ prompt に、入力の全文がある。
 prompt_text も、同じ値を持つ。
 prompt_length は、prompt の長さを表す文字列である。
 IDE で選んでいた範囲と、開いていたファイルの情報は、prompt に含まれない。
-バックグラウンドの作業の完了の通知は、<task-notification> で始まる。
+バックグラウンドの作業の完了の通知は、\<task-notification> で始まる。
 delivery.mode は、途中の入力だけが持つ。
 スラッシュコマンドの入力は、command_name と command_source を持つ。
 スラッシュコマンドの入力の記録は、1 件だけである。
