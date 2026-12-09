@@ -23,7 +23,7 @@ let
 in
 {
   systemConfigs = {
-    main_wsl = system-manager.lib.makeSystemConfig {
+    "${pc.wsl.hostname}" = system-manager.lib.makeSystemConfig {
       specialArgs = {
         inherit (pc.wsl)
           user
