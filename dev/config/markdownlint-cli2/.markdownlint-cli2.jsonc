@@ -14,5 +14,6 @@
   "customRules": [
     "./no-list-immediately-after-heading.mjs",
     "./no-nested-list.mjs"
-  ]
+  ],
+  "noInlineConfig": true
 }
