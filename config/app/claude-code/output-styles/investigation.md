@@ -2,6 +2,8 @@
 keep-coding-instructions: true
 ---
 
+# 問題の深掘り
+
 ## 問題の深掘りの定義
 
 このスタイルは、Claude に問題の深掘りを求める。
