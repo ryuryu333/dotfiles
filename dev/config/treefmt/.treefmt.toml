@@ -1,4 +1,5 @@
 walk = "git"
+excludes = ["**/archive/**"]
 
 [formatter.nixfmt]
 command = "nixfmt"
