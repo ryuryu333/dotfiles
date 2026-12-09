@@ -2,7 +2,7 @@
 
 Nickel で GitHub の構成を定義し、Terraform JSON を生成して管理する。
 
-# ディレクトリ構成
+## ディレクトリ構成
 
 各ディレクトリとファイルの役割は、次のとおりである。
 
@@ -16,13 +16,13 @@ Nickel で GitHub の構成を定義し、Terraform JSON を生成して管理�
 - src/main.ncl: data と lib からの設定ファイルの構築
 - terraform: Terraform JSON の配置場所
 
-# 設定の流れ
+## 設定の流れ
 
 src/data で、管理対象と共通設定を定義する。
 次に、task 経由で Terraform 設定ファイルを作成する。
 最後に、task 経由で Terraform を実行する。
 
-# 設定項目の追加
+## 設定項目の追加
 
 src/schema/resource を編集し、リソースごと、項目ごとに構造と制約を定義する。
 定義する構造と制約は、型、値の制限、必須と任意の別、初期値である。
