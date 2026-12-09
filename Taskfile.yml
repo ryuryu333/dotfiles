@@ -24,7 +24,7 @@ tasks:
     cmds:
       - cmd: nix run .#system_manager -- switch --flake . --sudo
         platforms: [linux/amd64]
-      - cmd: sudo darwin-rebuild switch --flake .
+      - cmd: sudo nix run .#darwin-rebuild -- switch --flake .
         platforms: [darwin/arm64]
 
   update:
@@ -47,12 +47,3 @@ tasks:
   verify:
     desc: Format and lint files
     cmd: treefmt --config-file dev/config/treefmt/.treefmt.toml
-
-  first_switch:
-    desc: First time setup for home-manager and nix-darwin (only macOS)
-    platforms: [linux/amd64, darwin/arm64]
-    cmds:
-      - cmd: nix run .#system_manager -- switch --flake . --sudo
-        platforms: [linux/amd64]
-      - cmd: sudo nix run nix-darwin/master#darwin-rebuild -- switch --flake .
-        platforms: [darwin/arm64]
