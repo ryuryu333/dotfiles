@@ -23,9 +23,9 @@ Nickel で GitHub の構成を定義し、Terraform JSON を生成して管理�
 
 # 設定項目の追加
 
-- `shema/resource` を編集し、リソースごと/項目ごとに構造と制約を定義
-  - 型（String, Number Array 等）
+- `schema/resource` を編集し、リソースごと/項目ごとに構造と制約を定義
+  - 型（String, Number, Array 等）
   - 値の制限（特定の文字列のみ等）
   - 必須/任意、初期値
 - `data` を編集
-- 入力形式が変わる場合は `scjema/user_input` や `lib` も更新
+- 入力形式が変わる場合は `schema/user_input` や `lib` も更新
