@@ -22,7 +22,7 @@ tasks:
     desc: Switch environment
     platforms: [linux/amd64, darwin/arm64]
     cmds:
-      - cmd: nix run .#system_manager -- switch --flake .#main_wsl --sudo
+      - cmd: nix run .#system_manager -- switch --flake . --sudo
         platforms: [linux/amd64]
       - cmd: sudo darwin-rebuild switch --flake .
         platforms: [darwin/arm64]
