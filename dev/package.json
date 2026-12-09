@@ -2,6 +2,7 @@
   "dependencies": {
     "markdownlint-cli2": "0.24.2",
     "textlint": "16.1.4",
+    "textlint-rule-one-sentence-per-line": "2.0.0",
     "textlint-rule-preset-ja-spacing": "3.1.0",
     "textlint-rule-preset-ja-technical-writing": "12.1.0"
   }
