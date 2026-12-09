@@ -11,5 +11,8 @@
     "MD051": false,
     "MD060": false
   },
-  "customRules": ["./no-nested-list.mjs"]
+  "customRules": [
+    "./no-list-immediately-after-heading.mjs",
+    "./no-nested-list.mjs"
+  ]
 }
