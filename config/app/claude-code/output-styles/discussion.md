@@ -2,6 +2,8 @@
 keep-coding-instructions: true
 ---
 
+# 議論
+
 ## 議論の定義
 
 このスタイルは、Claude に議論を求める。
