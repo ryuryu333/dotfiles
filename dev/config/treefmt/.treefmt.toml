@@ -33,5 +33,5 @@ includes = ["*.md"]
 
 [formatter.textlint]
 command = "textlint"
-options = ["--config", "dev/config/textlint/.textlintrc.json", "--"]
+options = ["--config", "dev/config/textlint/.textlintrc.json", "--ignore-path", "/dev/null", "--"]
 includes = ["*.md"]
