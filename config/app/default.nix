@@ -5,15 +5,15 @@ let
   apiValidator = import ./api-validator.nix lib;
 
   moduleApiNames = [
-    "home-manager-common"
-    "home-manager-wsl"
-    "home-manager-mac"
-    "system-manager"
-    "nix-darwin"
+    "homeManagerCommon"
+    "homeManagerWsl"
+    "homeManagerMac"
+    "systemManager"
+    "nixDarwin"
   ];
 
   functionApiNames = [
-    "flake-output"
+    "flakeOutput"
   ];
 
   buildApis =
@@ -37,8 +37,8 @@ let
         (validApiNames: apiValidator.validate validApiNames dataAggregator)
       ];
 in
-assert lib.assertMsg validationResult.is-valid validationResult.message;
+assert lib.assertMsg validationResult.isValid validationResult.message;
 lib.mergeAttrsList [
-  (buildApis moduleApiNames dataTransformer.combine-modules)
-  (buildApis functionApiNames dataTransformer.call-with-pkgs)
+  (buildApis moduleApiNames dataTransformer.combineModules)
+  (buildApis functionApiNames dataTransformer.callWithPkgs)
 ]

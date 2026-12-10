@@ -1,5 +1,5 @@
 {
-  home-manager-common =
+  homeManagerCommon =
     { pkgs, ... }:
     {
       programs.gh = {

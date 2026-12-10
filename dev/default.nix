@@ -2,6 +2,7 @@
   self,
   pkgs,
   system,
+  gitHooks,
 }:
 let
   commonTools = with pkgs; [
@@ -27,6 +28,10 @@ let
     npmRoot = ./.;
   };
   npmDeps = pkgs.importNpmLock.buildNodeModules npmProject;
+  commonShellHook = ''
+    linkNodeModulesHook
+    ${(import ./git-hooks.nix { inherit gitHooks system; }).shellHook}
+  '';
 in
 {
   config = pkgs.mkShell {
@@ -36,6 +41,7 @@ in
         gawk
       ]);
     inherit npmDeps;
+    shellHook = commonShellHook;
   };
   infra = pkgs.mkShell {
     packages =
@@ -48,7 +54,7 @@ in
     inherit npmDeps;
     shellHook = ''
       export NICKEL_IMPORT_PATH="$PWD/infra/github"
-      linkNodeModulesHook
+      ${commonShellHook}
     '';
   };
   telemetry =
@@ -63,6 +69,7 @@ in
         ]);
       env.${claudeCode.mcpConfigVariable.name} = "${claudeCode.mcpConfigs.greptimedb-mcp-server}";
       inherit npmDeps;
+      shellHook = commonShellHook;
     };
   node = pkgs.mkShell {
     packages = with pkgs; [

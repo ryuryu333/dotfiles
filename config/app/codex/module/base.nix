@@ -6,7 +6,7 @@
 {
   programs.codex = {
     enable = true;
-    package = appArgs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.codex;
+    package = appArgs.llmAgents.packages.${pkgs.stdenv.hostPlatform.system}.codex;
     settings = {
       model = "gpt-6.2-sol";
       model_reasoning_effort = "high";

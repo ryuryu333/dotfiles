@@ -4,6 +4,6 @@ let
 in
 {
   imports = [
-    appApi.home-manager-mac
+    appApi.homeManagerMac
   ];
 }

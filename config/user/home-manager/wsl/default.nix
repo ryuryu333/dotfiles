@@ -9,7 +9,7 @@ let
 in
 {
   imports = [
-    appApi.home-manager-wsl
+    appApi.homeManagerWsl
   ];
 
   home.packages = with pkgs; [

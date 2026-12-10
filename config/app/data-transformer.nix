@@ -1,9 +1,9 @@
 lib: {
-  combine-modules = modules: {
+  combineModules = modules: {
     imports = builtins.attrValues modules;
   };
 
-  call-with-pkgs =
+  callWithPkgs =
     functions: pkgs:
     lib.pipe functions [
       (builtins.mapAttrs (_: function: function { inherit pkgs; }))

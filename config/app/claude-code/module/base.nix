@@ -6,7 +6,7 @@
 {
   programs.claude-code = {
     enable = true;
-    package = appArgs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.claude-code;
+    package = appArgs.llmAgents.packages.${pkgs.stdenv.hostPlatform.system}.claude-code;
     settings = {
       language = "japanese";
       axScreenReader = true;

@@ -1,5 +1,5 @@
 {
-  home-manager-wsl = {
+  homeManagerWsl = {
     imports = [
       ./module/machine-settings.nix
     ];

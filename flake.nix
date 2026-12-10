@@ -6,56 +6,60 @@
   };
 
   inputs = {
-    dotfiles-private.url = "git+ssh://git@github.com/ryuryu333/dotfiles-private.git";
-    # nixpkgs.url = "github:nixos/nixpkgs/nixpkgs-unstable";
-    nixpkgs.url = "github:nixos/nixpkgs/nixpkgs-26.11";
-    flake-utils.url = "github:numtide/flake-utils";
-    home-manager = {
+    dotfilesPrivate.url = "git+ssh://git@github.com/ryuryu333/dotfiles-private.git";
+    nixpkgs.url = "github:nixos/nixpkgs/nixpkgs-unstable";
+    flakeUtils.url = "github:numtide/flake-utils";
+    homeManager = {
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    system-manager = {
+    systemManager = {
       url = "github:numtide/system-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    nix-darwin = {
+    nixDarwin = {
       url = "github:nix-darwin/nix-darwin";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    nix-homebrew.url = "github:zhaofengli/nix-homebrew";
-    llm-agents.url = "github:numtide/llm-agents.nix";
-    nix-versions.url = "github:vic/nix-versions";
+    nixHomebrew.url = "github:zhaofengli/nix-homebrew";
+    llmAgents.url = "github:numtide/llm-agents.nix";
+    nixVersions.url = "github:vic/nix-versions";
+    gitHooks = {
+      url = "github:cachix/git-hooks.nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
     {
       self,
-      dotfiles-private,
+      dotfilesPrivate,
       nixpkgs,
-      flake-utils,
-      home-manager,
-      system-manager,
-      nix-darwin,
-      nix-homebrew,
-      nix-versions,
-      llm-agents,
+      flakeUtils,
+      homeManager,
+      systemManager,
+      nixDarwin,
+      nixHomebrew,
+      nixVersions,
+      llmAgents,
+      gitHooks,
     }:
     let
-      supportSystems = with flake-utils.lib.system; [
+      supportSystems = with flakeUtils.lib.system; [
         x86_64-linux
         aarch64-darwin
       ];
       machineConfigOutputs = import ./config {
         inherit
           self
-          home-manager
-          system-manager
-          nix-darwin
-          nix-homebrew
-          nix-versions
-          llm-agents
+          homeManager
+          systemManager
+          nixDarwin
+          nixHomebrew
+          nixVersions
+          llmAgents
           ;
-        email = dotfiles-private.profile.email;
+        email = dotfilesPrivate.profile.email;
       };
     in
     {
@@ -64,14 +68,14 @@
         darwinConfigurations
         ;
 
-      apps = import ./dev/app.nix { inherit nixpkgs system-manager nix-darwin; };
+      apps = import ./dev/app.nix { inherit nixpkgs systemManager nixDarwin; };
 
       checks = import ./dev/check.nix {
         inherit self;
         inherit (nixpkgs) lib;
       };
     }
-    // flake-utils.lib.eachSystem supportSystems (
+    // flakeUtils.lib.eachSystem supportSystems (
       system:
       let
         pkgs = import nixpkgs {
@@ -84,9 +88,16 @@
         };
       in
       {
-        devShells = import ./dev { inherit self pkgs system; };
+        devShells = import ./dev {
+          inherit
+            self
+            pkgs
+            system
+            gitHooks
+            ;
+        };
 
-        exports = (import ./config/app nixpkgs.lib).flake-output pkgs;
+        exports = (import ./config/app nixpkgs.lib).flakeOutput pkgs;
       }
     );
 }

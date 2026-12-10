@@ -8,12 +8,12 @@ let
     ];
 
   buildValidResult = _: {
-    is-valid = true;
+    isValid = true;
     message = "";
   };
 
   buildInvalidResult = unexpectedApis: {
-    is-valid = false;
+    isValid = false;
     message = lib.pipe unexpectedApis [
       (lib.mapAttrsToList formatUnexpectedApi)
       (lib.concatStringsSep "\n")
@@ -25,7 +25,7 @@ in
   validate =
     validApiNames: aggregator:
     lib.pipe validApiNames [
-      aggregator.find-unexpected-api
+      aggregator.findUnexpectedApi
       (
         unexpectedApis:
         if unexpectedApis == { } then buildValidResult unexpectedApis else buildInvalidResult unexpectedApis

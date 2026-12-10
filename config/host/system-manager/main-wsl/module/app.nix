@@ -4,6 +4,6 @@ let
 in
 {
   imports = [
-    appApi.system-manager
+    appApi.systemManager
   ];
 }

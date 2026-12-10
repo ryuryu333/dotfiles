@@ -1,3 +1,3 @@
 {
-  system-manager = ./wsl.nix;
+  systemManager = ./nix-custom-conf.nix;
 }

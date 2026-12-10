@@ -1,5 +1,5 @@
 {
-  home-manager-common = {
+  homeManagerCommon = {
     imports = [
       ./module/base.nix
       ./module/permissions.nix

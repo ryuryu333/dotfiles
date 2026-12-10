@@ -2,7 +2,7 @@
   lib,
   pkgs,
   appConfigPath,
-  nix-versions,
+  nixVersions,
   ...
 }:
 let
@@ -18,10 +18,10 @@ in
       jq # JSONデータを操作
     ]
     ++ [
-      nix-versions.packages.${pkgs.stdenv.hostPlatform.system}.nix-versions
+      nixVersions.packages.${pkgs.stdenv.hostPlatform.system}.nix-versions
     ];
 
   imports = [
-    appApi.home-manager-common
+    appApi.homeManagerCommon
   ];
 }
