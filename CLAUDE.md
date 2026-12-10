@@ -15,6 +15,14 @@ telemetry では、Claude Code のテレメトリーを入れた DB にクエリ
 DB を使った調査と振り返りの記録は、telemetry/doc にある。
 DB を調べるときの知見は、telemetry/doc/knowledge にある。
 
+## アーカイブ
+
+archive という名前のフォルダには、書いた当時の記録を置く。
+明示的な指示がない限り、archive の中は読まない。
+archive の中は保守しない。
+そのため、archive の中身は、いまの構成とも、中身どうしとも、整合するとは限らない。
+archive の中身は、いまの判断の根拠に使わない。
+
 ## 検証
 
 ファイルを変えたら、task verify で整形とリントを行う。
