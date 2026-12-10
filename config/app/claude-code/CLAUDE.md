@@ -4,13 +4,6 @@
 
 Claude Code の設定と、Claude への指示は、このフォルダで定める。
 
-Claude への指示は、種類ごとに次のフォルダに置く。
-
-- 出力スタイル: output-styles
-- skill: skills
-- rule: rules
-- サブエージェント: agents
-
 module の下のファイルは、user のスコープの設定と、出力スタイル、skill、rule を、home-manager で配る。
 
 managed settings は、managed-settings の下で定め、module/managed-settings.nix が配る。
@@ -18,12 +11,6 @@ managed settings は、managed-settings の下で定め、module/managed-setting
 フックの中身は、hooks に置く。
 
 MCP サーバーの定義は、mcp の下に置く。
-セッションに MCP を渡すのは、リポジトリのルートの dev/default.nix が定める devshell である。
-devshell は、渡す MCP の定義を、環境変数で Claude Code の起動ラッパーに示す。
-起動ラッパーは、process-wrapper で定め、その定義を Claude Code に渡す。
-
-Linux では、/usr などを managed settings の Read の拒否で塞ぎ、Nix のストアの外の道具を Claude に使わせない。
-Claude に使わせる道具のうち、devshell が渡さないものは、起動ラッパーが PATH の先頭に足す。
 
 ## 検討と事例の記録
 
