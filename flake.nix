@@ -24,6 +24,10 @@
     nixHomebrew.url = "github:zhaofengli/nix-homebrew";
     llmAgents.url = "github:numtide/llm-agents.nix";
     nixVersions.url = "github:vic/nix-versions";
+    gitHooks = {
+      url = "github:cachix/git-hooks.nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
@@ -38,6 +42,7 @@
       nixHomebrew,
       nixVersions,
       llmAgents,
+      gitHooks,
     }:
     let
       supportSystems = with flakeUtils.lib.system; [
@@ -83,7 +88,14 @@
         };
       in
       {
-        devShells = import ./dev { inherit self pkgs system; };
+        devShells = import ./dev {
+          inherit
+            self
+            pkgs
+            system
+            gitHooks
+            ;
+        };
 
         exports = (import ./config/app nixpkgs.lib).flakeOutput pkgs;
       }
