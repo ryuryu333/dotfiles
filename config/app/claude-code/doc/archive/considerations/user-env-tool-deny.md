@@ -38,3 +38,26 @@ RUNPATH と RPATH は持たない。
 眠るコマンドを 3 回動かし、そのたびに別のプロセスを調べた。
 3 回とも、実行ファイルは INTERP を持っていた。
 動的リンカーのパスと共有ライブラリは、3 回目に調べた。
+
+## 一部の読み取りを戻した後の検証
+
+2026-12-10 に、3 つの拒否を保ったまま、サンドボックスの設定の allowRead で /usr/lib64 と /usr/lib/x86_64-linux-gnu の読み取りを戻し、そのセッションで試した。
+
+### 拒否の効き方
+
+サンドボックスの中の Bash は、コマンドを実行できた。
+which git は、Nix のストアの下の git を返した。
+/usr/bin/git は、絶対パスで実行すると、ファイルが見つからず、終了コード 127 で失敗した。
+ls -la /usr では、lib と lib64 だけが見えた。
+ls -la /usr/lib では、x86_64-linux-gnu だけが見えた。
+stat -L /lib64/ld-linux-x86-64.so.2 は、動的リンカーの実体を返した。
+ls -la /opt では、空のフォルダが見えた。
+ls -la /init では、/dev/null と同じキャラクターデバイスが見えた。
+Read ツールは、/usr の下のファイルを、権限の設定で拒否した。
+
+### 作業に使う道具
+
+treefmt と、その設定にある nixfmt、statix、deadnix、nixf-diagnose、markdownlint-cli2、textlint は、リポジトリのファイルを検査できた。
+task --list は、タスクの一覧を表示できた。
+task --dry verify は、検証 task が実行するコマンドを表示できた。
+nickel export は、config/host/winget/main.ncl を YAML に書き出せた。
