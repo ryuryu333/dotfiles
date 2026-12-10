@@ -86,7 +86,7 @@
       {
         devShells = import ./dev { inherit self pkgs system; };
 
-        exports = (import ./config/app).flake-output pkgs;
+        exports = (import ./config/app nixpkgs.lib).flake-output pkgs;
       }
     );
 }
