@@ -5,5 +5,5 @@ lib.mergeAttrsList [
   (import ./mcp.nix { inherit lib pkgs; })
   (import ./misc.nix)
   (import ./permission { inherit lib pkgs; })
-  (import ./sandbox.nix)
+  (import ./sandbox.nix { inherit lib pkgs; })
 ]

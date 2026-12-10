@@ -48,7 +48,6 @@
       machineConfigOutputs = import ./config {
         inherit
           self
-          nixpkgs
           home-manager
           system-manager
           nix-darwin
@@ -56,19 +55,22 @@
           nix-versions
           llm-agents
           ;
-        module = dotfiles-private.homeManagerModules.git-email;
+        email = dotfiles-private.profile.email;
       };
     in
     {
-      # WSL/Mac の環境構築用
       inherit (machineConfigOutputs)
         systemConfigs
         darwinConfigurations
-        checks
-        apps
         ;
+
+      apps = import ./dev/app.nix { inherit nixpkgs system-manager nix-darwin; };
+
+      checks = import ./dev/check.nix {
+        inherit self;
+        inherit (nixpkgs) lib;
+      };
     }
-    # terraform の編集・実行用の環境など
     // flake-utils.lib.eachSystem supportSystems (
       system:
       let
@@ -82,53 +84,9 @@
         };
       in
       {
-        devShells = {
-          config = pkgs.mkShell {
-            packages = with pkgs; [
-              go-task
-              nickel
-              nls
-              gawk
-              (bats.withLibraries (p: [
-                p.bats-assert
-                p.bats-support
-              ]))
-              jq
-              nixfmt
-              dotnet-sdk_10
-            ];
-          };
-          infra = pkgs.mkShell {
-            packages = with pkgs; [
-              go-task
-              nls
-              nickel
-              terraform
-              google-cloud-sdk
-              gh
-            ];
-            shellHook = ''
-              export NICKEL_IMPORT_PATH="$PWD/infra/github"
-            '';
-          };
-          telemetry =
-            let
-              claudeCode = self.exports.${system}.claude-code;
-            in
-            pkgs.mkShell {
-              packages = with pkgs; [
-                go-task
-                bash
-                curl
-                jq
-                nixfmt
-              ];
-              env.${claudeCode.mcpConfigVariable.name} = "${claudeCode.mcpConfigs.greptimedb-mcp-server}";
-            };
-          default = self.devShells.${system}.config;
-        };
+        devShells = import ./dev { inherit self pkgs system; };
 
-        exports = (import ./config/app).flake-output pkgs;
+        exports = (import ./config/app nixpkgs.lib).flake-output pkgs;
       }
     );
 }

@@ -1,49 +1,40 @@
 {
   self,
-  nixpkgs,
   home-manager,
   system-manager,
   nix-darwin,
   nix-homebrew,
   nix-versions,
   llm-agents,
-  module,
+  email,
 }:
 let
-  modulePaths = {
-    appConfig = ./app;
-    homeManager = ./user/home-manager;
-    gitEmail = module;
-  };
-  my_pc = {
-    # Main desktop PC, Windows 11, WSL (Ubuntu 22.04.5 LTS)
+  appConfigPath = ./app;
+  pc = import ./pc.nix;
+  appArgs = {
+    inherit llm-agents email;
     wsl = {
-      hostPlatform = "x86_64-linux";
-      user = "ryu";
-      hostname = "main";
-      home = "/home/ryu";
-      dotfiles = "/home/ryu/dev/dotfiles";
+      inherit (pc.wsl) dotfilesAbsolutePath;
     };
-    # MacBook Pro M1
-    mac = {
-      hostPlatform = "aarch64-darwin";
-      user = "ryu";
-      hostname = "MacBook"; # home-manger 単独の時：MacBook.local
-      home = "/Users/ryu";
-    };
+  };
+  homeManagerArgs = {
+    inherit appArgs appConfigPath nix-versions;
   };
 in
 {
   systemConfigs = {
-    main_wsl = system-manager.lib.makeSystemConfig {
+    "${pc.wsl.hostname}" = system-manager.lib.makeSystemConfig {
       specialArgs = {
-        inherit (my_pc.wsl)
+        inherit (pc.wsl)
           user
           hostPlatform
           home
-          dotfiles
           ;
-        inherit modulePaths nix-versions llm-agents;
+        inherit appConfigPath homeManagerArgs;
+        homeManagerModules = [
+          ./user/home-manager
+          ./user/home-manager/wsl
+        ];
       };
       modules = [
         ./host/system-manager/main-wsl
@@ -53,16 +44,18 @@ in
   };
 
   darwinConfigurations = {
-    # MacBook Pro M1
-    "${my_pc.mac.hostname}" = nix-darwin.lib.darwinSystem {
+    "${pc.mac.hostname}" = nix-darwin.lib.darwinSystem {
       specialArgs = {
         inherit
           self
-          modulePaths
-          nix-versions
-          llm-agents
+          appConfigPath
+          homeManagerArgs
           ;
-        inherit (my_pc.mac) user hostPlatform home;
+        inherit (pc.mac) user hostPlatform home;
+        homeManagerModules = [
+          ./user/home-manager
+          ./user/home-manager/mac
+        ];
       };
       modules = [
         ./host/nix-darwin/main-mac
@@ -70,22 +63,5 @@ in
         nix-homebrew.darwinModules.nix-homebrew
       ];
     };
-  };
-
-  checks = {
-    x86_64-linux.wsl = self.systemConfigs.main_wsl;
-    aarch64-darwin.mac = self.darwinConfigurations.MacBook.system;
-  };
-
-  apps = {
-    x86_64-linux.system_manager =
-      let
-        sm_pkg = system-manager.packages.x86_64-linux.default;
-        sm_bin = nixpkgs.lib.getExe' sm_pkg "system-manager";
-      in
-      {
-        type = "app";
-        program = sm_bin;
-      };
   };
 }

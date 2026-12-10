@@ -1,4 +1,3 @@
-{ ... }:
 {
   imports = [
     ./module/nixpkgs.nix

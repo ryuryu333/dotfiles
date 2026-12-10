@@ -1,0 +1,37 @@
+walk = "git"
+excludes = ["**/archive/**"]
+
+[formatter.nixfmt]
+command = "nixfmt"
+options = ["--"]
+includes = ["*.nix"]
+priority = 0
+
+[formatter.statix]
+command = "statix"
+options = ["check", "--config", "/dev/null", "--"]
+includes = ["*.nix"]
+no-positional-arg-support = true
+priority = 1
+
+[formatter.deadnix]
+command = "deadnix"
+options = ["--fail", "--"]
+includes = ["*.nix"]
+priority = 2
+
+[formatter.nixf-diagnose]
+command = "nixf-diagnose"
+options = ["--"]
+includes = ["*.nix"]
+priority = 3
+
+[formatter.markdownlint-cli2]
+command = "markdownlint-cli2"
+options = ["--config", "dev/config/markdownlint-cli2/.markdownlint-cli2.jsonc", "--"]
+includes = ["*.md"]
+
+[formatter.textlint]
+command = "textlint"
+options = ["--config", "dev/config/textlint/.textlintrc.json", "--ignore-path", "/dev/null", "--"]
+includes = ["*.md"]

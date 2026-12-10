@@ -34,7 +34,7 @@ in
   flake-output =
     { pkgs }:
     {
-      mcpConfigVariable = (import ./process-wrapper { inherit pkgs; }).mcpConfigVariable;
-      mcpConfigs = (import ./mcp { inherit pkgs; }).mcpConfigs;
+      inherit (import ./process-wrapper { inherit pkgs; }) mcpConfigVariable;
+      inherit (import ./mcp { inherit pkgs; }) mcpConfigs;
     };
 }

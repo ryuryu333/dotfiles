@@ -1,4 +1,4 @@
-{ lib }:
+{ lib, pkgs }:
 let
   homeScope = {
     fileNamesWithOptionalDotSuffix = ''
@@ -28,6 +28,14 @@ let
       //run/agenix.d/**
       //run/secrets/**
       //run/secrets.d/**
+    '';
+  };
+
+  linuxSystemScope = {
+    patterns = ''
+      //usr/**
+      //opt/**
+      //init
     '';
   };
 
@@ -74,7 +82,11 @@ let
     splitIntoNonEmptyLines
   ];
 
-  patterns = homePatterns ++ systemPatterns;
+  linuxSystemPatterns = lib.optionals pkgs.stdenv.hostPlatform.isLinux (
+    splitIntoNonEmptyLines linuxSystemScope.patterns
+  );
+
+  patterns = homePatterns ++ systemPatterns ++ linuxSystemPatterns;
 in
 {
   inherit patterns;

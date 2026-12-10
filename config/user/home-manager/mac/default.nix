@@ -1,6 +1,6 @@
-{ modulePaths, ... }:
+{ lib, appConfigPath, ... }:
 let
-  appApi = import modulePaths.appConfig;
+  appApi = import appConfigPath lib;
 in
 {
   imports = [

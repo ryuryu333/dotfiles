@@ -1,3 +1,10 @@
+{ lib, pkgs }:
+let
+  seccompHelperLibraryPaths = lib.optionals pkgs.stdenv.hostPlatform.isLinux [
+    "/usr/lib64"
+    "/usr/lib/x86_64-linux-gnu"
+  ];
+in
 {
   sandbox = {
     enabled = true;
@@ -11,6 +18,7 @@
     filesystem = {
       disabled = false;
       allowManagedReadPathsOnly = false;
+      allowRead = seccompHelperLibraryPaths;
     };
     network = {
       deniedDomains = [ "*" ];

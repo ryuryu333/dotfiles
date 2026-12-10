@@ -1,0 +1,18 @@
+{
+  "config": {
+    "MD001": false,
+    "MD012": false,
+    "MD013": false,
+    "MD024": false,
+    "MD025": false,
+    "MD029": false,
+    "MD034": false,
+    "MD051": false,
+    "MD060": false
+  },
+  "customRules": [
+    "./no-list-immediately-after-heading.mjs",
+    "./no-nested-list.mjs"
+  ],
+  "noInlineConfig": true
+}

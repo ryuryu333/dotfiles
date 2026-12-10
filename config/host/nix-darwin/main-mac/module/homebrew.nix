@@ -1,6 +1,5 @@
 {
   user,
-  nix-homebrew,
   ...
 }:
 {

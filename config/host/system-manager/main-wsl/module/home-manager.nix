@@ -1,31 +1,14 @@
 {
   user,
-  home,
-  dotfiles,
-  modulePaths,
-  nix-versions,
-  llm-agents,
+  homeManagerModules,
+  homeManagerArgs,
   ...
 }:
 {
   home-manager = {
     useGlobalPkgs = true;
     useUserPackages = false;
-    extraSpecialArgs = {
-      inherit
-        modulePaths
-        nix-versions
-        llm-agents
-        user
-        home
-        dotfiles
-        ;
-    };
-    users.${user} = {
-      imports = [
-        modulePaths.homeManager
-        (modulePaths.homeManager + /wsl)
-      ];
-    };
+    extraSpecialArgs = homeManagerArgs;
+    users.${user}.imports = homeManagerModules;
   };
 }
