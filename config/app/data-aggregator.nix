@@ -17,7 +17,7 @@ in
       (builtins.mapAttrs (_: apis: apis.${apiName}))
     ];
 
-  find-unexpected-api =
+  findUnexpectedApi =
     expectedApiNames:
     lib.pipe appApis [
       (builtins.mapAttrs (_: apis: removeAttrs apis expectedApiNames))

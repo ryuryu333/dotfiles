@@ -25,7 +25,7 @@ in
   validate =
     validApiNames: aggregator:
     lib.pipe validApiNames [
-      aggregator.find-unexpected-api
+      aggregator.findUnexpectedApi
       (
         unexpectedApis:
         if unexpectedApis == { } then buildValidResult unexpectedApis else buildInvalidResult unexpectedApis
