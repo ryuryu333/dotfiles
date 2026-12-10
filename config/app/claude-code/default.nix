@@ -21,13 +21,13 @@ in
 
   systemManager = {
     imports = [
-      managedSettings.system-manager
+      managedSettings.systemManager
     ];
   };
 
   nixDarwin = {
     imports = [
-      managedSettings.nix-darwin
+      managedSettings.nixDarwin
     ];
   };
 

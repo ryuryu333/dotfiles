@@ -2,7 +2,7 @@ let
   managedSettings = import ../managed-settings;
 in
 {
-  system-manager =
+  systemManager =
     { lib, pkgs, ... }:
     {
       environment.etc."claude-code/managed-settings.json".text = builtins.toJSON (managedSettings {
@@ -10,7 +10,7 @@ in
       });
     };
 
-  nix-darwin =
+  nixDarwin =
     { lib, pkgs, ... }:
     {
       environment.etc."claude-code/managed-settings.json".text = builtins.toJSON (managedSettings {
