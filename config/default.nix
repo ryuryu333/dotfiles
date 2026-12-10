@@ -1,29 +1,29 @@
 {
   self,
-  home-manager,
-  system-manager,
-  nix-darwin,
-  nix-homebrew,
-  nix-versions,
-  llm-agents,
+  homeManager,
+  systemManager,
+  nixDarwin,
+  nixHomebrew,
+  nixVersions,
+  llmAgents,
   email,
 }:
 let
   appConfigPath = ./app;
   pc = import ./pc.nix;
   appArgs = {
-    inherit llm-agents email;
+    inherit llmAgents email;
     wsl = {
       inherit (pc.wsl) dotfilesAbsolutePath;
     };
   };
   homeManagerArgs = {
-    inherit appArgs appConfigPath nix-versions;
+    inherit appArgs appConfigPath nixVersions;
   };
 in
 {
   systemConfigs = {
-    "${pc.wsl.hostname}" = system-manager.lib.makeSystemConfig {
+    "${pc.wsl.hostname}" = systemManager.lib.makeSystemConfig {
       specialArgs = {
         inherit (pc.wsl)
           user
@@ -38,13 +38,13 @@ in
       };
       modules = [
         ./host/system-manager/main-wsl
-        home-manager.nixosModules.home-manager
+        homeManager.nixosModules.home-manager
       ];
     };
   };
 
   darwinConfigurations = {
-    "${pc.mac.hostname}" = nix-darwin.lib.darwinSystem {
+    "${pc.mac.hostname}" = nixDarwin.lib.darwinSystem {
       specialArgs = {
         inherit
           self
@@ -59,8 +59,8 @@ in
       };
       modules = [
         ./host/nix-darwin/main-mac
-        home-manager.darwinModules.home-manager
-        nix-homebrew.darwinModules.nix-homebrew
+        homeManager.darwinModules.home-manager
+        nixHomebrew.darwinModules.nix-homebrew
       ];
     };
   };
