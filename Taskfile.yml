@@ -45,5 +45,5 @@ tasks:
     cmd: nix flake check --all-systems
 
   verify:
-    desc: Format and lint files
-    cmd: treefmt --config-file dev/config/treefmt/.treefmt.toml
+    desc: Format and lint files, failing if any file changes
+    cmd: treefmt --ci --config-file dev/config/treefmt/.treefmt.toml
