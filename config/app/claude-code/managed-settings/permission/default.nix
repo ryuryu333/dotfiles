@@ -15,7 +15,7 @@ let
   ];
 
   readDenyRules = lib.pipe ./deny-read.nix [
-    (path: import path { inherit lib; })
+    (path: import path { inherit lib pkgs; })
     (attrs: attrs.patterns)
     (map (pattern: "Read(${pattern})"))
   ];
