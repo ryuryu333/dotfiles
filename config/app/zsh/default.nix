@@ -1,5 +1,5 @@
 {
-  home-manager-common = {
+  homeManagerCommon = {
     programs.zsh = {
       enable = true;
       enableCompletion = true;

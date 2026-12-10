@@ -1,5 +1,5 @@
 {
-  home-manager-common = {
+  homeManagerCommon = {
     programs.direnv = {
       enable = true;
       enableZshIntegration = true;

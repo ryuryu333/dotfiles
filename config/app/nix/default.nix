@@ -1,3 +1,3 @@
 {
-  system-manager = ./nix-custom-conf.nix;
+  systemManager = ./nix-custom-conf.nix;
 }

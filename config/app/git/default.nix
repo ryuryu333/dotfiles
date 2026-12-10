@@ -1,3 +1,3 @@
 {
-  home-manager-common = ./base.nix;
+  homeManagerCommon = ./base.nix;
 }

@@ -4,6 +4,6 @@ let
 in
 {
   imports = [
-    appApi.nix-darwin
+    appApi.nixDarwin
   ];
 }

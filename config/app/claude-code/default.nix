@@ -2,7 +2,7 @@ let
   managedSettings = import ./module/managed-settings.nix;
 in
 {
-  home-manager-common = {
+  homeManagerCommon = {
     imports = [
       ./module/base.nix
       ./module/permissions.nix
@@ -13,25 +13,25 @@ in
     ];
   };
 
-  home-manager-wsl = {
+  homeManagerWsl = {
     imports = [
       ./module/telemetry.nix
     ];
   };
 
-  system-manager = {
+  systemManager = {
     imports = [
       managedSettings.system-manager
     ];
   };
 
-  nix-darwin = {
+  nixDarwin = {
     imports = [
       managedSettings.nix-darwin
     ];
   };
 
-  flake-output =
+  flakeOutput =
     { pkgs }:
     {
       inherit (import ./process-wrapper { inherit pkgs; }) mcpConfigVariable;

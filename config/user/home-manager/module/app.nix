@@ -22,6 +22,6 @@ in
     ];
 
   imports = [
-    appApi.home-manager-common
+    appApi.homeManagerCommon
   ];
 }

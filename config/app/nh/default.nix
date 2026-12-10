@@ -1,5 +1,5 @@
 {
-  home-manager-common = {
+  homeManagerCommon = {
     programs.nh = {
       enable = true;
       clean = {

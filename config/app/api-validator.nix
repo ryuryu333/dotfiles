@@ -8,12 +8,12 @@ let
     ];
 
   buildValidResult = _: {
-    is-valid = true;
+    isValid = true;
     message = "";
   };
 
   buildInvalidResult = unexpectedApis: {
-    is-valid = false;
+    isValid = false;
     message = lib.pipe unexpectedApis [
       (lib.mapAttrsToList formatUnexpectedApi)
       (lib.concatStringsSep "\n")
