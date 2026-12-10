@@ -39,6 +39,6 @@ let
 in
 assert lib.assertMsg validationResult.isValid validationResult.message;
 lib.mergeAttrsList [
-  (buildApis moduleApiNames dataTransformer.combine-modules)
-  (buildApis functionApiNames dataTransformer.call-with-pkgs)
+  (buildApis moduleApiNames dataTransformer.combineModules)
+  (buildApis functionApiNames dataTransformer.callWithPkgs)
 ]
