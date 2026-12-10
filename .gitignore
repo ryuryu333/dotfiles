@@ -9,6 +9,9 @@ result
 # Node
 node_modules
 
+# git-hooks.nix
+/.pre-commit-config.yaml
+
 # WinGet
 /config/app/git/win/.gitconfig
 
