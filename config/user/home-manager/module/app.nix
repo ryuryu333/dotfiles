@@ -1,11 +1,12 @@
 {
+  lib,
   pkgs,
   appConfigPath,
   nix-versions,
   ...
 }:
 let
-  appApi = import appConfigPath;
+  appApi = import appConfigPath lib;
 in
 {
   home.packages =
