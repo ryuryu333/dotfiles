@@ -2,6 +2,7 @@ lib:
 let
   dataAggregator = import ./data-aggregator.nix lib;
   dataTransformer = import ./data-transformer.nix lib;
+  apiValidator = import ./api-validator.nix lib;
 
   moduleApiNames = [
     "home-manager-common"
@@ -24,7 +25,19 @@ let
         transform
       ]
     );
+
+  validationResult =
+    lib.pipe
+      [
+        moduleApiNames
+        functionApiNames
+      ]
+      [
+        builtins.concatLists
+        (validApiNames: apiValidator.validate validApiNames dataAggregator)
+      ];
 in
+assert lib.assertMsg validationResult.is-valid validationResult.message;
 lib.mergeAttrsList [
   (buildApis moduleApiNames dataTransformer.combine-modules)
   (buildApis functionApiNames dataTransformer.call-with-pkgs)
