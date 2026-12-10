@@ -2,6 +2,7 @@
 let
   domainListText = ''
     github.com
+    api.github.com
     raw.githubusercontent.com
     docs.cloud.google.com
     code.claude.com
