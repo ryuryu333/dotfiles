@@ -22,6 +22,9 @@ MCP サーバーの定義は、mcp の下に置く。
 devshell は、渡す MCP の定義を、環境変数で Claude Code の起動ラッパーに示す。
 起動ラッパーは、process-wrapper で定め、その定義を Claude Code に渡す。
 
+Linux では、/usr などを managed settings の Read の拒否で塞ぎ、Nix のストアの外の道具を Claude に使わせない。
+Claude に使わせる道具のうち、devshell が渡さないものは、起動ラッパーが PATH の先頭に足す。
+
 ## 検討と事例の記録
 
 doc/considerations.md には、検討中の事項を置く。
