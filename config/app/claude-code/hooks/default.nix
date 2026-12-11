@@ -1,6 +1,7 @@
 { lib, pkgs }:
 let
   denyWebfetchPermissionPrompt = import ./deny-webfetch-permission-prompt { inherit pkgs; };
+  guideWebfetchContinuation = import ./guide-webfetch-continuation { inherit pkgs; };
   unreadChange = import ./unread-change { inherit lib pkgs; };
   readDeniedTrackedFilesCommand = import ./read-denied-tracked-files { inherit lib pkgs; };
 in
@@ -11,6 +12,17 @@ in
         {
           type = "command";
           command = readDeniedTrackedFilesCommand;
+        }
+      ];
+    }
+  ];
+  PreToolUse = [
+    {
+      matcher = "WebFetch";
+      hooks = [
+        {
+          type = "command";
+          command = lib.getExe guideWebfetchContinuation;
         }
       ];
     }
