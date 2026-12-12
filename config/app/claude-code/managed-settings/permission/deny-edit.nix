@@ -3,11 +3,23 @@ let
   fileNames = ''
     .env
     .envrc
+    .bash_profile
+    .bashrc
+    .gitconfig
+    .gitmodules
+    .mcp.json
+    .profile
+    .ripgreprc
+    .zprofile
+    .zshrc
   '';
 
   directoryNames = ''
     .git
     .direnv
+    .idea
+    .vscode
+    .claude
   '';
 
   splitIntoNonEmptyLines =
