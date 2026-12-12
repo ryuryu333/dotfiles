@@ -15,6 +15,7 @@
       autoMemoryEnabled = false;
       promptSuggestionEnabled = false;
       syncClaudeAiSkills = false;
+      disableBundledSkills = true;
       showTurnDuration = false;
       spinnerTipsEnabled = false;
       preferredNotifChannel = "terminal_bell";
