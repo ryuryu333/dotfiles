@@ -45,6 +45,7 @@ skill には、具体的な注意点を置く。
 
 1. 記録した事例を、役割分担に沿って、rule、skill、サブエージェントに反映する。
 2. 反映した事例を、doc/archive/knowledge-samples に移す。
+   事例がなくなった事例集も、doc/knowledge-samples に残す。
 
 一致する事例があるときは、次の手順で、反映した箇所を見直す。
 
