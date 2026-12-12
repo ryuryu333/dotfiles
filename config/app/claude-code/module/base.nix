@@ -16,6 +16,7 @@
       promptSuggestionEnabled = false;
       syncClaudeAiSkills = false;
       disableBundledSkills = true;
+      enabledPlugins."cc-plugin-plugin-authoring@builtin" = false;
       showTurnDuration = false;
       spinnerTipsEnabled = false;
       preferredNotifChannel = "terminal_bell";
