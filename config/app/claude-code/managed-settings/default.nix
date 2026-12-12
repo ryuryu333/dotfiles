@@ -1,6 +1,6 @@
 { lib, pkgs }:
 lib.mergeAttrsList [
-  (import ./env.nix)
+  (import ./env { inherit lib pkgs; })
   (import ./hooks.nix { inherit lib pkgs; })
   (import ./mcp.nix { inherit lib pkgs; })
   (import ./misc.nix)
