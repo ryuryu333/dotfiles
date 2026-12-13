@@ -1,13 +1,22 @@
 { lib }:
 let
-  fileNames = ''
+  names = ''
     .env
     .envrc
-  '';
-
-  directoryNames = ''
     .git
     .direnv
+    .bash_profile
+    .bashrc
+    .gitconfig
+    .gitmodules
+    .mcp.json
+    .profile
+    .ripgreprc
+    .zprofile
+    .zshrc
+    .idea
+    .vscode
+    .claude
   '';
 
   splitIntoNonEmptyLines =
@@ -16,18 +25,7 @@ let
       (lib.splitString "\n")
       (builtins.filter (line: line != ""))
     ];
-
-  filePatterns = lib.pipe fileNames [
-    splitIntoNonEmptyLines
-  ];
-
-  directoryPatterns = lib.pipe directoryNames [
-    splitIntoNonEmptyLines
-    (map (directory: "${directory}/**"))
-  ];
-
-  patterns = filePatterns ++ directoryPatterns;
 in
 {
-  inherit patterns;
+  patterns = splitIntoNonEmptyLines names;
 }

@@ -14,6 +14,12 @@
       modelSettings.claude-opus-5-5.effortLevel = "high";
       autoMemoryEnabled = false;
       promptSuggestionEnabled = false;
+      syncClaudeAiSkills = false;
+      disableBundledSkills = true;
+      enabledPlugins = {
+        "cc-plugin-plugin-authoring@builtin" = false;
+        "cc-plugin-telemetry@builtin" = false;
+      };
       showTurnDuration = false;
       spinnerTipsEnabled = false;
       preferredNotifChannel = "terminal_bell";

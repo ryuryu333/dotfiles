@@ -8,6 +8,7 @@
       grep -Fxv main |
       xargs git branch -d
     '';
-    reload = "nix-direnv-reload";
+    greset = "git reset --soft HEAD^1";
+    reload = "rm -rf .direnv && nix-direnv-reload";
   };
 }

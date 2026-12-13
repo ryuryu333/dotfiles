@@ -1,4 +1,3 @@
-# WebFetch を呼ぶ前に、途中で切れた原文の続きを読む方法を、Claude に伝える。
 
 message="WebFetch は、長いページの原文を途中で切り、その続きを要約に置き換える。"
 message+="原文が切れた位置は、結果の注記「The verbatim page text stops here, N of M characters in」の N で、ページの先頭からの文字数である。"

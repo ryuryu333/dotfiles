@@ -10,6 +10,8 @@ managed settings は、managed-settings の下で定め、module/managed-setting
 権限、サンドボックス、フック、MCP の許可は、managed settings に入る。
 フックの中身は、hooks に置く。
 
+subagent-rules には、サブエージェントとして作業する Claude にだけ当てはまる rule を置く。
+
 MCP サーバーの定義は、mcp の下に置く。
 
 ## 検討と事例の記録
@@ -26,6 +28,7 @@ doc/archive/knowledge-samples には、指示に反映した事例を置く。
 ### 反映先の役割分担
 
 rule には、基礎概念を置く。
+基礎概念のうち、サブエージェントとして作業するときにだけ当てはまるものは、subagent-rules に置く。
 skill には、具体的な注意点を置く。
 サブエージェントには、成果物をどのように見ていくかという、レビューの具体的な方法を置く。
 サブエージェントは、その方法の中で、rule と skill を使う。
@@ -45,6 +48,7 @@ skill には、具体的な注意点を置く。
 
 1. 記録した事例を、役割分担に沿って、rule、skill、サブエージェントに反映する。
 2. 反映した事例を、doc/archive/knowledge-samples に移す。
+   事例がなくなった事例集も、doc/knowledge-samples に残す。
 
 一致する事例があるときは、次の手順で、反映した箇所を見直す。
 

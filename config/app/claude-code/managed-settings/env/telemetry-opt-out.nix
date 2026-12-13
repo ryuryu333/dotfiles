@@ -1,0 +1,3 @@
+{
+  DISABLE_TELEMETRY = "1";
+}
