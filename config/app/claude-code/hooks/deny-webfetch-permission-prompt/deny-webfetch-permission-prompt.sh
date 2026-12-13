@@ -1,4 +1,3 @@
-# WebFetch の承認の確認が出る場面で、確認の代わりに、拒否と Claude への伝言を返す。
 
 hook_input=$(cat)
 
