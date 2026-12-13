@@ -2,6 +2,7 @@
 let
   denyWebfetchPermissionPrompt = import ./deny-webfetch-permission-prompt { inherit pkgs; };
   guideWebfetchContinuation = import ./guide-webfetch-continuation { inherit pkgs; };
+  injectSubagentRules = import ./inject-subagent-rules { inherit lib pkgs; };
   removeEmptyClaudeDirectory = import ./remove-empty-claude-directory { inherit pkgs; };
   unreadChange = import ./unread-change { inherit lib pkgs; };
 in
@@ -44,6 +45,16 @@ in
         {
           type = "command";
           command = unreadChange.clearCommand;
+        }
+      ];
+    }
+  ];
+  SubagentStart = [
+    {
+      hooks = [
+        {
+          type = "command";
+          inherit (injectSubagentRules) command;
         }
       ];
     }
