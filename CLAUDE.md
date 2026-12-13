@@ -28,4 +28,9 @@ archive の中身は、いまの判断の根拠に使わない。
 ファイルを変えたら、task verify で整形とリントを行う。
 task check は、サンドボックスの中では動かない。
 
+## git の差分
+
+config/app/vscode の下の credentials フォルダにある追跡済みのファイルは、削除として出る。
+この削除は、変更として扱わない。
+
 @README.md
