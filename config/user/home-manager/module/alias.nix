@@ -9,6 +9,6 @@
       xargs git branch -d
     '';
     greset = "git reset --soft HEAD^1";
-    reload = "nix-direnv-reload";
+    reload = "rm -rf .direnv && nix-direnv-reload";
   };
 }
