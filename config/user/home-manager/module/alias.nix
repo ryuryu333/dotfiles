@@ -9,6 +9,12 @@
       xargs git branch -d
     '';
     greset = "git reset --soft HEAD^1";
-    reload = "rm -rf .direnv && nix-direnv-reload";
+    reload = ''
+      nix develop -c true &&
+      rm -rf .direnv &&
+      direnv exec . true &&
+      .direnv/bin/nix-direnv-reload &&
+      direnv reload
+    '';
   };
 }
