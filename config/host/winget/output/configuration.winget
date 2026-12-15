@@ -49,6 +49,12 @@ resources:
     source: winget
     useLatest: true
   type: Microsoft.WinGet/Package
+- name: thunderbird
+  properties:
+    id: Mozilla.Thunderbird.ja
+    source: winget
+    useLatest: true
+  type: Microsoft.WinGet/Package
 - name: unity_hub
   properties:
     id: Unity.UnityHub
