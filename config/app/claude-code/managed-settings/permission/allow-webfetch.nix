@@ -6,6 +6,7 @@ let
     raw.githubusercontent.com
     docs.cloud.google.com
     code.claude.com
+    json.schemastore.org
   '';
 
   domains = lib.pipe domainListText [
