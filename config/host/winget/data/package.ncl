@@ -7,7 +7,7 @@ in
     powershell = "Microsoft.PowerShell",
     powertoys = "Microsoft.PowerToys",
     seven_zip = "7zip.7zip",
-    unity_hub = "Unity.UnityHub",
+    thunderbird = "Mozilla.Thunderbird.ja",
     visual_studio = "Microsoft.VisualStudio.Community",
     vscode = "Microsoft.VisualStudioCode",
   },
