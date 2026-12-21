@@ -22,6 +22,7 @@ let
     nls
     dotnet-sdk_10
     importNpmLock.hooks.linkNodeModulesHook
+    self.packages.${system}.my-md-lint
   ];
   npmProject = {
     nodejs = pkgs.nodejs_26;
