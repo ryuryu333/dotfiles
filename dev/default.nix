@@ -21,17 +21,9 @@ let
     nickel
     nls
     dotnet-sdk_10
-    importNpmLock.hooks.linkNodeModulesHook
+    self.packages.${system}.my-md-lint
   ];
-  npmProject = {
-    nodejs = pkgs.nodejs_26;
-    npmRoot = ./.;
-  };
-  npmDeps = pkgs.importNpmLock.buildNodeModules npmProject;
-  commonShellHook = ''
-    linkNodeModulesHook
-    ${(import ./git-hooks.nix { inherit gitHooks system; }).shellHook}
-  '';
+  commonShellHook = (import ./git-hooks.nix { inherit gitHooks system; }).shellHook;
 in
 {
   config = pkgs.mkShell {
@@ -40,7 +32,6 @@ in
       ++ (with pkgs; [
         gawk
       ]);
-    inherit npmDeps;
     shellHook = commonShellHook;
   };
   infra = pkgs.mkShell {
@@ -51,7 +42,6 @@ in
         google-cloud-sdk
         gh
       ]);
-    inherit npmDeps;
     shellHook = ''
       export NICKEL_IMPORT_PATH="$PWD/infra/github"
       ${commonShellHook}
@@ -68,12 +58,11 @@ in
           curl
         ]);
       env.${claudeCode.mcpConfigVariable.name} = "${claudeCode.mcpConfigs.greptimedb-mcp-server}";
-      inherit npmDeps;
       shellHook = commonShellHook;
     };
   node = pkgs.mkShell {
     packages = with pkgs; [
-      npmProject.nodejs
+      nodejs_26
       npm-check-updates
     ];
   };

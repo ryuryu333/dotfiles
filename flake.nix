@@ -98,6 +98,8 @@
         };
 
         exports = (import ./config/app nixpkgs.lib).flakeOutput pkgs;
+
+        packages = (import ./config/app nixpkgs.lib).flakePackage pkgs;
       }
     );
 }

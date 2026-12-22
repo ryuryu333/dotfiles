@@ -14,6 +14,7 @@ let
 
   functionApiNames = [
     "flakeOutput"
+    "flakePackage"
   ];
 
   buildApis =

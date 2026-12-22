@@ -8,16 +8,14 @@
 
 ログの trace_id と span_id は、どれもトレースのスパンと一致する。
 ログの span_id が指すのは、そのイベント自身のスパンではなく、記録した時点で実行中のスパンである。
-span_id が指すスパンは、イベントごとに次のとおりである。
-
-- user_prompt: claude_code.interaction
-- tool_decision: claude_code.tool.blocked_on_user
-- skill_activated: Skill の claude_code.tool.execution
-- subagent_completed: Agent か SendMessage の claude_code.tool.execution
-- 本体のエージェントの api_request、assistant_response、tool_result、hook_execution_start、hook_execution_complete: claude_code.interaction
-- サブエージェントの、上と同じ 5 つのイベント: そのサブエージェントを動かす Agent か SendMessage の claude_code.tool.execution
-- PermissionRequest の hook の hook_execution_start と hook_execution_complete: claude_code.tool.blocked_on_user
-- trace_id を持つ permission_mode_changed と retention_sweep: claude_code.interaction
+user_prompt の span_id は、claude_code.interaction を指す。
+tool_decision の span_id は、claude_code.tool.blocked_on_user を指す。
+skill_activated の span_id は、Skill の claude_code.tool.execution を指す。
+subagent_completed の span_id は、Agent か SendMessage の claude_code.tool.execution を指す。
+本体のエージェントの api_request、assistant_response、tool_result、hook_execution_start、hook_execution_complete の span_id は、claude_code.interaction を指す。
+サブエージェントの、上と同じ 5 つのイベントの span_id は、そのサブエージェントを動かす Agent か SendMessage の claude_code.tool.execution を指す。
+PermissionRequest の hook の hook_execution_start と hook_execution_complete の span_id は、claude_code.tool.blocked_on_user を指す。
+trace_id を持つ permission_mode_changed と retention_sweep の span_id は、claude_code.interaction を指す。
 
 そのため、サブエージェントの記録の trace_id は、そのサブエージェントを動かした Agent か SendMessage の呼び出しのターンを指す。
 バックグラウンドのサブエージェントの subagent_completed のように、prompt.id が別のターンを指す記録でも、trace_id で、動かした呼び出しのターンにたどれる。

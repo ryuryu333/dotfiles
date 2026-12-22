@@ -21,14 +21,13 @@ severity_text、severity_number、scope_name、scope_attributes、scope_schema_u
 ## 共通の属性
 
 すべてのイベントが、次の属性を持つ。
-
-- event.name: body から「claude_code.」を除いた名前
-- event.timestamp: Z の付いた UTC の時刻の文字列
-- event.sequence: イベントの番号で、起動のたびに 0 から数え直す数
-- session.id: セッションの ID
-- app.version、app.entrypoint、terminal.type: Claude Code の版、起動元、端末の種類
-- anthropic.plan、anthropic.provider、anthropic.custom_base_url: 契約と API の接続先
-- organization.id、user.id、user.email、user.account_id、user.account_uuid: user と組織を識別する値
+event.name は、body から「claude_code.」を除いた名前である。
+event.timestamp は、Z の付いた UTC の時刻の文字列である。
+event.sequence は、イベントの番号で、起動のたびに 0 から数え直す数である。
+session.id は、セッションの ID である。
+app.version、app.entrypoint、terminal.type は、Claude Code の版、起動元、端末の種類を表す。
+anthropic.plan、anthropic.provider、anthropic.custom_base_url は、契約と API の接続先を表す。
+organization.id、user.id、user.email、user.account_id、user.account_uuid は、user と組織を識別する値である。
 
 vcs.owner.name、vcs.provider.name、vcs.repository.name、vcs.repository.url.full は、managed_settings_resolved を除くすべてのイベントが持つ。
 prompt.id は、次のものを除くイベントが持つ。
@@ -69,12 +68,11 @@ delivery.mode は、途中の入力だけが持つ。
 response に、応答の全文がある。
 response_length は、response の長さを表す数である。
 query_source は、応答を返した要求の種類で、次の値をとる。
-
-- sdk: 本体のエージェントの要求
-- agent:builtin: で始まる値: サブエージェントの要求
-- web_fetch_apply: WebFetch の実行の中で、取得した内容をモデルで処理する要求
-- generate_session_title: セッションの題名を作る要求で、response は題名を持つ JSON
-- compact: コンパクションの要求で、response は要約の全文
+query_source の sdk は、本体のエージェントの要求を表す。
+query_source の、agent:builtin: で始まる値は、サブエージェントの要求を表す。
+query_source の web_fetch_apply は、WebFetch の実行の中で、取得した内容をモデルで処理する要求を表す。
+query_source の generate_session_title は、セッションの題名を作る要求を表し、そのときの response は題名を持つ JSON である。
+query_source の compact は、コンパクションの要求を表し、そのときの response は要約の全文である。
 
 未調査: どの要求に assistant_response が記録されるかの条件。
 
@@ -121,19 +119,18 @@ request_id は、そのツール呼び出しを含んだ要求の api_request �
 失敗した呼び出しには、success が "false" の tool_result がある。
 tool_name は、ツールの名前である。
 MCP のツールでは、tool_name はどれも mcp_tool になり、サーバーとツールの名前は tool_parameters の mcp_server_name と mcp_tool_name にある。
-tool_input は、ツールに渡した引数で、ツールごとに次のものを持つ。
-
-- Read: file_path、offset、limit
-- Edit: file_path、old_string、new_string、replace_all
-- Write: file_path、content
-- Bash: command、description、timeout
-- Agent: description、prompt、subagent_type
-- SendMessage: to、summary、message
-- Skill: skill
-- WebFetch: url、prompt、offset
-- ToolSearch: query、max_results
-- TaskStop: task_id
-- MCP のツール: そのツールの引数
+tool_input は、ツールに渡した引数である。
+Read の tool_input は、file_path、offset、limit を持つ。
+Edit の tool_input は、file_path、old_string、new_string、replace_all を持つ。
+Write の tool_input は、file_path、content を持つ。
+Bash の tool_input は、command、description、timeout を持つ。
+Agent の tool_input は、description、prompt、subagent_type を持つ。
+SendMessage の tool_input は、to、summary、message を持つ。
+Skill の tool_input は、skill を持つ。
+WebFetch の tool_input は、url、prompt、offset を持つ。
+ToolSearch の tool_input は、query、max_results を持つ。
+TaskStop の tool_input は、task_id を持つ。
+MCP のツールの tool_input は、そのツールの引数を持つ。
 
 tool_input の長い値は、切り詰めて保存され、「…[N chars]」の印が付く。
 Agent では大半の記録が、Write では約半数の記録が、切り詰められている。
