@@ -20,13 +20,11 @@ resource_attributes.* の列は、ログの resource_attributes と同じ値を�
 
 ## スパンの親子
 
-スパンの種類ごとの意味と親は、次のとおりである。
-
-- claude_code.interaction: ターンで、親を持たない
-- claude_code.llm_request: API の要求で、親は claude_code.interaction か claude_code.tool.execution か、なし
-- claude_code.tool: ツール呼び出しで、親は claude_code.interaction か claude_code.tool.execution
-- claude_code.tool.blocked_on_user: 許可の判定で、親は claude_code.tool
-- claude_code.tool.execution: ツールの実行で、親は claude_code.tool
+claude_code.interaction は、ターンを表し、親を持たない。
+claude_code.llm_request は、API の要求を表し、claude_code.interaction か claude_code.tool.execution を親に持つか、親を持たない。
+claude_code.tool は、ツール呼び出しを表し、claude_code.interaction か claude_code.tool.execution を親に持つ。
+claude_code.tool.blocked_on_user は、許可の判定を表し、claude_code.tool を親に持つ。
+claude_code.tool.execution は、ツールの実行を表し、claude_code.tool を親に持つ。
 
 本体のエージェントの要求とツール呼び出しの親は、claude_code.interaction である。
 サブエージェントの要求とツール呼び出しの親は、そのサブエージェントを動かす Agent か SendMessage の claude_code.tool.execution である。
@@ -64,22 +62,18 @@ span_links は、link.type が parent_of のリンクを 1 つ持つ。
 
 span_attributes.tool_use_id は、ログの tool_decision と tool_result の tool_use_id と同じ値である。
 span_attributes.tool_name は、MCP のツールでも、mcp__greptimedb-mcp-server__execute_sql のような完全な名前を持つ。
-ツールによって、次の属性を持つ。
-
-- Bash: full_command、bash_argv0、bash_command_class
-- Read、Edit、Write: file_path
-- Agent: subagent_type
-- Skill: skill_name
-- MCP のツール: anthropic.mcp.server.name
+Bash の claude_code.tool は、full_command、bash_argv0、bash_command_class を持つ。
+Read、Edit、Write の claude_code.tool は、file_path を持つ。
+Agent の claude_code.tool は、subagent_type を持つ。
+Skill の claude_code.tool は、skill_name を持つ。
+MCP のツールの claude_code.tool は、anthropic.mcp.server.name を持つ。
 
 span_events の tool.output のイベントに、ツールの結果の本文がある。
-tool.output のイベントが持つ値は、ツールごとに次のとおりである。
-
-- Bash: bash_command と output
-- Edit: file_path と、行単位の差分を hunk の配列で持つ diff
-- Write: file_path と、ファイルの全文を持つ content
-- Read: file_path と、読んだ範囲の行を行番号なしで持つ content
-- WebFetch と MCP のツール: output
+Bash の tool.output のイベントは、bash_command と output を持つ。
+Edit の tool.output のイベントは、file_path と、行単位の差分を hunk の配列で表す diff を持つ。
+Write の tool.output のイベントは、file_path と、ファイルの全文である content を持つ。
+Read の tool.output のイベントは、file_path と、読んだ範囲の行を行番号なしで並べた content を持つ。
+WebFetch と MCP のツールの tool.output のイベントは、output を持つ。
 
 次の呼び出しは、tool.output を持たない。
 
