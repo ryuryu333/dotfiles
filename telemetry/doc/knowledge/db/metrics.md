@@ -14,14 +14,13 @@
 - vcs_owner_name、vcs_provider_name、vcs_repository_name、vcs_repository_url_full
 - job、service_name、service_version
 
-表ごとの TAG は、次のとおりである。
-
-- claude_code_active_time_seconds_total: type
-- claude_code_code_edit_tool_decision_total: decision、source、tool_name、language
-- claude_code_cost_usage_USD_total: model、effort、query_source、agent_name、skill_name、mcp_server_name、mcp_tool_name
-- claude_code_lines_of_code_count_total: model、type
-- claude_code_session_count_total: start_type
-- claude_code_token_usage_tokens_total: model、effort、query_source、agent_name、skill_name、mcp_server_name、mcp_tool_name、type
+それぞれの表は、共通の TAG のほかに、次の TAG を持つ。
+claude_code_active_time_seconds_total は、type を持つ。
+claude_code_code_edit_tool_decision_total は、decision、source、tool_name、language を持つ。
+claude_code_cost_usage_USD_total は、model、effort、query_source、agent_name、skill_name、mcp_server_name、mcp_tool_name を持つ。
+claude_code_lines_of_code_count_total は、model、type を持つ。
+claude_code_session_count_total は、start_type を持つ。
+claude_code_token_usage_tokens_total は、model、effort、query_source、agent_name、skill_name、mcp_server_name、mcp_tool_name、type を持つ。
 
 claude_code_cost_usage_USD_total は、名前に大文字を含む。
 
