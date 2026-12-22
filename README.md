@@ -5,17 +5,15 @@
 ## 構成
 
 リポジトリは、扱う対象ごとにフォルダを分けている。
+config は、マシンの状態を管理する。
+infra は、GitHub と GCP の状態を管理する。
+telemetry は、Claude Code のテレメトリーを扱う作業場所である。
+dev は、このリポジトリで作業するための道具と検査を置く。
 
-- config: マシンの状態
-- infra: GitHub と GCP の状態
-- telemetry: Claude Code のテレメトリーを扱う作業場所
-- dev: このリポジトリで作業するための道具と検査
-
-config は、さらに次のフォルダに分かれる。
-
-- config/host: WSL、macOS、Windows のシステム環境
-- config/user: ユーザー環境
-- config/app: アプリごとの設定
+config は、さらに 3 つのフォルダに分かれる。
+config/host は、WSL、macOS、Windows のシステム環境を管理する。
+config/user は、ユーザー環境を管理する。
+config/app は、アプリごとの設定を管理する。
 
 ## 手動操作が必要なこと
 
